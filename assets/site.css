@@ -962,3 +962,11 @@ th[aria-sort="descending"] .th-sort, th[aria-sort="ascending"] .th-sort { color:
 .su-note.err { color: var(--coral); font-weight: 600; }
 @media (prefers-reduced-motion: reduce) { .card:hover, .pill:hover, .brand:hover, .word:hover .word-pill { transform: none; } }
 
+
+/* A simpler full menu, 30 November 2026: no numbers, calmer type, and About, Contact and Subscribe as a small group at the end. */
+.menu-list { gap: 2px; }
+.menu-list a { font-size: calc(clamp(24px, 3vw, 34px) * var(--h-scale, 1)); padding: 5px 0; }
+.menu-list a[aria-current="page"] { color: var(--mint); }
+.menu-list a.menu-small { font-family: var(--sans); font-size: 16px; padding: 4px 0; color: var(--on-ink-quiet); }
+.menu-list a.menu-small:hover, .menu-list a.menu-small[aria-current="page"] { color: var(--text); }
+.menu-list a:not(.menu-small) + a.menu-small { margin-top: 22px; }

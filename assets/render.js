@@ -247,13 +247,13 @@
         i = k + 1;
         var cur = s[0] === current ? ' aria-current="page"' : "";
         if (barSkip.indexOf(s[0]) < 0) links += '<a href="' + rootPath + s[0] + '/"' + cur + '>' + esc(shortNames[s[0]] || s[1]) + '</a>\n';
-        menu += '<a href="' + rootPath + s[0] + '/"' + cur + '><span>' + pad2(i) + '</span>' + esc(s[1]) + '</a>\n';
+        menu += '<a href="' + rootPath + s[0] + '/"' + cur + '>' + esc(s[1]) + '</a>\n';
       });
       (get(st, "nav_extra", []) || []).forEach(function (m) {
         var key = String(m[1]).replace(/\/$/, "");
         links += '<a href="' + rootPath + m[1] + '"' + (key === current ? ' aria-current="page"' : "") + '>' + txt(m[0]) + '</a>\n';
       });
-      (get(st, "menu_extra", []) || []).forEach(function (m) { i += 1; var key = String(m[1]).replace(/\/$/, ""); menu += '<a href="' + rootPath + m[1] + '"' + (key === current ? ' aria-current="page"' : "") + '><span>' + pad2(i) + '</span>' + txt(m[0]) + '</a>\n'; });
+      (get(st, "menu_extra", []) || []).forEach(function (m) { i += 1; var key = String(m[1]).replace(/\/$/, ""); menu += '<a class="menu-small" href="' + rootPath + m[1] + '"' + (key === current ? ' aria-current="page"' : "") + '>' + txt(m[0]) + '</a>\n'; });
       var brand = '<a class="brand" href="' + rootPath + '">' + MARK + name + '</a>';
       return '<a class="skip" href="#main">' + W("menu.skip", "Skip to content") + '</a>\n<div class="shell head-wrap">\n<header class="site-head' + (logoL || logoC || logoR ? " has-logos" : "") + '">\n' + (logoL ? '<div class="head-logos">' + brand + logoL + '</div>' : brand) + '\n' +
         '<nav class="nav" aria-label="' + W("sr.nav", "Sections") + '">\n' + links + '</nav>\n' + (logoC ? '<div class="head-logos head-mid">' + logoC + '</div>\n' : '') + '<div class="head-actions">\n' + logoR +
