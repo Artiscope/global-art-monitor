@@ -167,7 +167,7 @@ body, .site-foot { background-image: none; }
 
 /* Buttons, chips, filters, tabs and badges: fully rounded */
 .pill, .chip, .chip-light, .nav a, .menu-btn, .menu-close, .search-btn, .filter, .ss-btn, .lb-nav button, .px-tab, .px-chk, .gp-kind span,
-.ao-top, .ao-privacy button, .rep, .word-pill { border-radius: 999px; }
+.ao-top, .ao-privacy button, .rep { border-radius: 999px; }
 .ao-privacy { border-radius: 18px; }
 
 /* Form fields: rounded */
