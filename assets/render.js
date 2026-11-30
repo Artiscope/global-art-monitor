@@ -219,7 +219,7 @@
         '<meta property="og:type" content="website">\n<meta property="og:url" content="' + canon + '">\n' +
         (iconOk() ? '<link rel="icon" href="' + rootPath + opts.favicon + '">\n' : '<link rel="icon" href="' + rootPath + 'assets/favicon.svg" type="image/svg+xml">\n') + '<link rel="apple-touch-icon" href="' + rootPath + 'assets/brand/gam-tile-180.png">\n' +
         '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n' +
-        '<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Franklin:wght@400;500;600&display=swap" rel="stylesheet">\n' +
+        '<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,87.5..100,400..700;1,87.5..100,400..700&family=IBM+Plex+Mono:wght@400;500&family=Libre+Caslon+Display&display=swap" rel="stylesheet">\n' +
         '<link rel="stylesheet" href="' + rootPath + 'assets/site.css">\n<link rel="stylesheet" href="' + rootPath + 'assets/finish.css">\n<script>document.documentElement.className=\'js\';</script>\n' + (THEME || "") + (extra || "") + secCssTag() + wordsTag() + '</head>\n';
     }
     // logos added in the console: each on the left, in the centre or on the right of the menu bar
@@ -417,7 +417,7 @@
         (mixed ? '<p class="note">' + W("table.mixed-note", "These sales were held in more than one currency. Each price is shown in the currency of its sale, and the bars are scaled within each currency, so bars in different currencies cannot be compared with each other.") + '</p>' : "");
     }
     function featureCard(f, n, big, delay) {
-      var num = n ? pad2(n) + " &nbsp; " : "";
+      var num = ""; // cards are no longer numbered (30 Nov 2026), even when a section asks for it
       return '<article class="' + (big ? "card card-big" : "card") + '" data-reveal style="--d:' + (delay || 0) + 'ms"><p class="kicker">' + num + esc(f.kicker) + '</p>' +
         '<h3><a href="@@research/' + f.slug + '/">' + esc(f.title) + '</a></h3><p>' + esc(f.standfirst) + '</p>' +
         '<a class="text-link" href="@@research/' + f.slug + '/">' + W("btn.read-feature", "Read the feature") + '</a></article>\n';

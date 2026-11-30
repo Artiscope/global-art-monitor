@@ -97,8 +97,13 @@ site.
   #3FBF9F dot, beside the name in off-white. The tab icon and app tile are
   the coral mark on charcoal #1E2124. Their colours are set in
   `tools/build.mjs` and `assets/render.js`.
-- Typefaces: Libre Caslon Display for headings, Libre Franklin for
-  body text.
+- Typefaces (30 November 2026): Archivo for headlines, reading text,
+  labels and buttons (headlines a touch narrower), IBM Plex Mono for
+  prices, estimates and other figures, and Libre Caslon Display only for
+  the site name beside the logo. Labels are in ordinary case, never
+  spaced-out capitals. No glows, gradients, shadows, giant background
+  words or numbered cards; panels and buttons have small square-cut
+  corners. The styles are in `assets/finish.css`.
 - Layout: data-forward homepage with the timeline table, cards and
   pills. Hover effects stay as they are. There is no loading screen and
   no fade-in: every page shows its content at once (owner's request,

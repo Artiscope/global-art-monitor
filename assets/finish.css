@@ -1,71 +1,148 @@
-/* Global Art Monitor: a richer finish (27 November 2026).
-   Loaded after site.css. Same palette, typefaces, logo and spacing; adds depth, glow and
-   firmer hover and focus states. Nothing is hidden while a page loads, and movement on hover
-   only runs for visitors who have not asked for less motion. */
+/* Global Art Monitor: set like a market screen, 30 November 2026.
+   Loaded after site.css. Replaces the glow finish of 27 November.
+   Typefaces: Archivo for headlines, reading text, labels and buttons (a sturdy grotesque,
+   headlines a touch narrower), and IBM Plex Mono for prices, estimates and dates in the tables,
+   so columns of figures line up like a terminal. The site name beside the logo stays in
+   Libre Caslon Display, as part of the logo.
+   Same colours, logo and words. No glows, gradients, shadows or giant background lettering,
+   no spaced-out capitals, no numbered cards, and square-cut panels in place of soft pills. */
 :root {
-  --glow-mint: rgba(63, 191, 159, .16);
-  --glow-coral: rgba(232, 112, 138, .07);
-  --rim: rgba(244, 242, 238, .07);
-  --deep-shadow: 0 1px 0 rgba(244, 242, 238, .04) inset, 0 24px 48px -28px rgba(0, 0, 0, .75);
+  --serif: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --sans: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --mono: 'IBM Plex Mono', 'SFMono-Regular', Menlo, Consolas, monospace;
+  --logo-serif: 'Libre Caslon Display', Georgia, 'Times New Roman', serif;
+  --on-blush-body: #E2DFD9;
+  --on-ink-body: #E2DFD9;
+  --on-blush-quiet: #B4B1AB;
+  --on-ink-quiet: #B4B1AB;
 }
+body { font-size: calc(16px * var(--b-scale, 1)); line-height: 1.55; }
 
-/* The page: a faint light from the top so the charcoal has depth */
-body { background-image: radial-gradient(1200px 520px at 80% -120px, var(--glow-mint), transparent 70%), radial-gradient(900px 480px at -10% 8%, var(--glow-coral), transparent 70%); background-repeat: no-repeat; }
+/* The name beside the logo keeps its own serif */
+.brand, .foot-brand { font-family: var(--logo-serif); font-weight: 400; }
+.brand:hover { transform: none; }
 
-/* Headings: a firmer hierarchy */
-.h1 { letter-spacing: -.02em; }
-.h2 { letter-spacing: -.015em; }
-.hero .h1 em, .h2 em { color: var(--mint); }
+/* Headlines: Archivo, semi-bold, a little narrower and tighter */
+.h1, .h2, .h3, .menu-list a, .result-card .work, .aw-card h3, .card h3, .row .t, .method h3, .fact .v,
+.prose h2, .prose h3, .term dt, .foot-cta h2, .big-quote, .qa-q, .gl-t, .lb-cap, .lg-name, .aw-t, .exh-t,
+.pq-card blockquote, .vis-card .vis-words, .supop-h, .prose .aq blockquote, .px-card h3, .px-stat h3, .px-sub,
+.gp-artist, .gp-title, .gp-q, .search-h, .search-group b, .hol-q, .hol-artist, .hol-title, .pe-stat h3, .word-pill {
+  font-weight: 600; font-stretch: 92%; letter-spacing: -.012em; font-style: normal;
+}
+.h1 { font-size: calc(clamp(40px, 5.4vw, 66px) * var(--h-scale, 1)); line-height: 1.02; letter-spacing: -.025em; }
+.h2 { font-size: calc(clamp(30px, 3.4vw, 42px) * var(--h-scale, 1)); line-height: 1.08; letter-spacing: -.02em; }
+.h3 { line-height: 1.15; }
+.card h3 { font-size: calc(22px * var(--h-scale, 1)); line-height: 1.2; }
+.card-big h3 { font-size: calc(clamp(24px, 2.2vw, 30px) * var(--h-scale, 1)); }
+.card-profile h3 { font-size: calc(28px * var(--h-scale, 1)); }
+.row .t { font-size: calc(clamp(20px, 2vw, 24px) * var(--h-scale, 1)); }
+.method h3 { font-size: calc(21px * var(--h-scale, 1)); }
+.prose h2 { font-size: calc(28px * var(--h-scale, 1)); }
+.foot-cta h2 { font-size: calc(clamp(30px, 3.6vw, 44px) * var(--h-scale, 1)); line-height: 1.08; }
+.menu-list a { letter-spacing: -.015em; }
+.prose blockquote, .big-quote, .pq-card blockquote, .prose .aq blockquote, .prose .standfirst, .hol-or { font-style: normal; }
 
-/* Dark panels and cards: a soft rim and shadow, like a trading screen */
-.panel, .result-card, .card-big, .card-ink, .card { box-shadow: var(--deep-shadow); }
-.result-card, .card-big { background-image: linear-gradient(160deg, rgba(63, 191, 159, .09), transparent 42%), linear-gradient(0deg, rgba(232, 112, 138, .05), transparent 60%); outline: 1px solid var(--rim); outline-offset: -1px; }
-.panel.on-ink { background-image: linear-gradient(180deg, rgba(244, 242, 238, .025), transparent 220px); outline: 1px solid var(--rim); outline-offset: -1px; }
-.result-card .price { text-shadow: 0 0 36px rgba(63, 191, 159, .28); }
+/* Figures: prices, estimates and dates set in Plex Mono, all the same width */
+.tl td.c-est, .tl .ham, .tl .prem,
+.result-card .price, .px-card-v, .px-nums dd, .px-best b, .px-facts .fact .v, .gp-fig b, .gp-stats dd, .gp-score b, .gp-sym, .gp-input,
+.hol-stat b, .hol-price-n, .pe-big, .bar, .fact .v, .px-stat .num, .chip.num {
+  font-family: var(--mono); font-variant-numeric: tabular-nums; letter-spacing: -.01em; font-stretch: 100%;
+}
+.tl .ham, .tl .prem { font-weight: 500; }
+.tl td.c-est .calc, .tl .ham + .calc, .tl td .calc, .tl td.c-est a { font-family: var(--sans); letter-spacing: 0; }
+.tl td.c-date { font-variant-numeric: tabular-nums; }
+.result-card .price { font-weight: 500; letter-spacing: -.035em; font-size: min(calc(clamp(48px, 5.6vw, 68px) * var(--h-scale, 1)), calc(100cqw / var(--w, 4))); text-shadow: none; }
+.result-card .work { font-size: calc(24px * var(--h-scale, 1)); line-height: 1.2; }
+.thumb-none { font-family: var(--sans); font-weight: 600; font-size: 15px; }
 
-/* Cards: a mint edge lights up on hover and keyboard focus */
-.card { transition: transform .45s var(--ease), box-shadow .45s var(--ease), background-color .3s; }
-.card:hover, .card:focus-within { box-shadow: 0 0 0 1px rgba(63, 191, 159, .45), 0 28px 50px -30px rgba(0, 0, 0, .85); }
-.card-profile h3 { letter-spacing: -.015em; }
+/* Labels in ordinary case: no spaced-out capitals, no dots before them */
+.eyebrow, .menu-btn, .menu-close, .result-card .label, .status-inner, .tl th, .tl-sales td::before, .work-pic-none span,
+.work-row .k, .card .kicker, .fact .k, .mini h2, .foot-cols h3, .quote-who, .lr-line, .aw-n, .pq-card figcaption,
+.prose .aq figcaption, .px-card-k, .px-card dt, .px-stat h4, .gp-k, .gp-facts dt, .gp-stats dt, .gp-label, .gp-fig span,
+.search-btn, .search-group h3, .fact-list .cur, .hol-stat span, .hol-side, .hol-price-k, .pe-label, .tl-sales .c-cur, .rep {
+  letter-spacing: 0; text-transform: none;
+}
+.eyebrow { font-size: 14px; font-weight: 600; color: var(--on-blush-quiet); }
+.on-ink .eyebrow { color: var(--mint); }
+.eyebrow::before, .on-ink .eyebrow::before, .pb-ink .eyebrow::before { content: none; display: none; }
+.tl th { font-size: 13px; color: var(--on-ink-quiet); }
+.tl-sales td::before { font-size: 12px; }
+.card .kicker, .result-card .label, .fact .k, .foot-cols h3, .px-card-k, .gp-k, .gp-label { font-size: 13px; }
+.menu-btn, .search-btn, .menu-close { font-size: 14px; }
 
-/* The status line: a mint dot leads it */
-.status-inner { background-image: linear-gradient(90deg, rgba(63, 191, 159, .08), transparent 40%); box-shadow: var(--deep-shadow); }
-.status-inner > :first-child { display: inline-flex; align-items: center; gap: 10px; }
-.status-inner > :first-child::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 4px rgba(63, 191, 159, .18); }
+/* Flat surfaces: no glow from the top of the page, no rims, shadows or shining prices */
+body, .site-foot { background-image: none; }
+.panel, .result-card, .card-big, .card-ink, .card, .panel.on-ink, .status-inner, .row:hover, .word:hover .word-pill,
+.card:hover, .card:focus-within, .pill-mint:hover, .head-wrap.scrolled .site-head, .aw-card:target, .px-card, .px-stat, .pe-stat, .gp-lot, .gp-play {
+  box-shadow: none; background-image: none; outline: 0;
+}
+.head-wrap.scrolled .site-head { box-shadow: 0 1px 0 var(--panel-3); }
+.aw-card:target { outline: 2px solid var(--mint); outline-offset: -2px; }
+.card:hover, .card:focus-within { background-color: var(--card-2); }
+.card-ink:hover, .card-big:hover, .card-ink:focus-within, .card-big:focus-within { background-color: var(--panel); }
+.card:hover h3 a, .card:focus-within h3 a { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.card:hover { transform: none; }
 
-/* The big background word fades into the page */
-.watermark { background: linear-gradient(180deg, #3A4045 0%, var(--ghost) 55%, rgba(44, 48, 52, 0) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+/* Square-cut panels and buttons in place of rounded pills */
+.site-head, .result-card, .panel, .aw-card, .card, .card-big, .card-profile, .fact, .art-slot, .callout, .mini, .term, .qa,
+.pbanner, .pb-box, .ss-pic, .gl-item, .lb-none, .logo-row, .pic-frame, .aw-item, .exh-row, .supop, .px-fig, .px-card, .px-stat,
+.gp-lot, .gp-play, .hol-card, .hol-result, .pe-more, .pe-stat, .pe-fig, .px-facts .fact, #all-results-empty { border-radius: 6px; }
+.tl td:first-child { border-radius: 4px 0 0 4px; }
+.tl td:last-child { border-radius: 0 4px 4px 0; }
+.tl-sales tr, .thumb, .gl-pic, .lb-pic img, .aw-pic, .gp-field, .gp-fig, .search-group a, .search-field input,
+.finder input, .finder select, .field input, .field select, .field textarea, .su-form .field input { border-radius: 4px; }
+.pill, .chip, .nav a, .menu-btn, .menu-close, .filter, .ss-btn, .lb-nav button, .search-btn, .px-tab, .px-chk, .gp-kind span,
+.hol-stat, .hol-fair span, .hol-kind, .hol-pick, .hol-badge, .pe-chip, .pe-chip button, .ao-top, .ao-privacy, .ao-privacy button, .rep { border-radius: 4px; }
+.site-foot { border-radius: 0; }
+.bar i { border-radius: 2px; }
+@media (max-width: 700px) { .site-head, .panel { border-radius: 6px; } .status-inner { border-radius: 0; } }
 
-/* Results table: the row under the pointer is picked out with a mint edge */
-.tl tr td:first-child { box-shadow: inset 3px 0 0 transparent; transition: box-shadow .25s, background-color .25s; }
+/* Home: the opening, then the figures. The big background word goes, and the strip under the
+   opening becomes a plain line of small type. */
+.watermark, .foot-mark { display: none; }
+.status { margin-top: 40px; }
+.status-inner { background: transparent; border-radius: 0; padding: 0; font-size: 14px; font-weight: 500; color: var(--on-blush-quiet); justify-content: flex-start; gap: 6px 28px; }
+.status-inner > :first-child::before { content: none; }
+.result-card { padding: 32px; gap: 12px; }
+
+/* The four words: a plain glossary row, each word set as a heading with its meaning below */
+.words { gap: 28px 32px; padding-top: 64px; }
+.word { gap: 8px; }
+.word-pill, .w-ink, .w-light, .w-mint, .w-ghost { height: auto; display: block; background: none; color: var(--text); font-size: calc(24px * var(--h-scale, 1)); line-height: 1.2; text-align: left; padding: 0 0 10px; border-radius: 0; border-bottom: 3px solid var(--card-2); }
+.w-mint { border-bottom-color: var(--mint); }
+.word:hover .word-pill { transform: none; border-bottom-color: var(--coral); }
+.word p { padding: 0; font-size: calc(15px * var(--b-scale, 1)); }
+@media (max-width: 700px) { .word-pill { height: auto; font-size: calc(22px * var(--h-scale, 1)); } }
+
+/* Research cards: no running numbers, and the cards sit flat */
+.card { min-height: 0; padding: 26px 28px; }
+.card-big { min-height: 0; padding: 30px 32px; }
+
+/* Where to start: a plain list of sections, without the 01 to 08 numbers or striped pills */
+.row .n { display: none; }
+.row, .row:nth-child(odd) { background: transparent; border-radius: 0; padding: 18px 0; }
+.row:hover { background: transparent; padding-left: 0; color: var(--text); }
+.row:hover .t { color: var(--mint); }
+.rows { gap: 0; }
+
+/* Tables: a mint mark on the row under the pointer, nothing more */
+.tl tr td:first-child { box-shadow: inset 3px 0 0 transparent; transition: box-shadow .2s; }
 .tl tr:hover td:first-child { box-shadow: inset 3px 0 0 var(--mint); }
-.tl td { transition: background-color .25s; }
 
-/* The four words: a lit edge on hover */
-.word-pill { transition: transform .4s var(--ease), box-shadow .4s var(--ease); }
-.word:hover .word-pill { box-shadow: 0 18px 40px -22px rgba(0, 0, 0, .9), 0 0 0 1px var(--rim); }
-.w-mint { background-image: linear-gradient(160deg, rgba(255, 255, 255, .18), transparent 55%); }
-
-/* Where to start: the number turns into a mint chip on hover */
-.row .n { font-variant-numeric: tabular-nums; }
-.row:hover { box-shadow: var(--deep-shadow); }
-.row:hover .t { color: var(--text); }
-
-/* Articles: the opening paragraph reads larger, and quotes stand on a panel */
+/* Articles: a larger opening paragraph; quotes as a ruled aside, not a floating panel */
 .prose > p:first-of-type { font-size: calc(19px * var(--b-scale, 1)); line-height: 1.6; color: var(--text); }
-.prose blockquote { margin: 28px 0; padding: 24px 28px; border-radius: 22px; background: var(--panel); box-shadow: var(--deep-shadow); font-family: var(--serif); font-size: calc(24px * var(--h-scale, 1)); line-height: 1.35; }
+.prose blockquote { margin: 28px 0; padding: 4px 0 4px 22px; border-left: 3px solid var(--mint); background: none; font-family: var(--sans); font-weight: 500; font-size: calc(22px * var(--h-scale, 1)); line-height: 1.4; }
 .prose blockquote p { margin: 0; }
-
-/* Buttons and pills */
-.pill { transition: transform .3s var(--ease), box-shadow .3s var(--ease), background-color .25s; }
-.pill-mint:hover { box-shadow: 0 10px 26px -12px rgba(63, 191, 159, .7); }
+.pill:hover { transform: none; filter: brightness(1.08); }
 
 /* Focus: a mint ring that shows on every surface */
 :focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
 
-/* The footer: a soft coral light */
-.site-foot { background-image: radial-gradient(800px 360px at 100% 0%, rgba(232, 112, 138, .08), transparent 70%); }
-
 @media (prefers-reduced-motion: reduce) {
   .card, .pill, .word-pill, .tl td, .tl tr td:first-child { transition: none; }
 }
+
+/* Small add-ons (share links, back to top, reading progress, privacy note) follow the site's type */
+.ao-share, .ao-top, .ao-progress.pct, .ao-privacy { font-family: var(--sans); box-shadow: none; }
+
+.gp-input::placeholder { font-family: var(--sans); }
