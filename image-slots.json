@@ -35,7 +35,7 @@
       "id": "artist-beatriz-milhazes",
       "group": "Artist profile images",
       "label": "Beatriz Milhazes",
-      "filled": false
+      "filled": true
     },
     {
       "id": "artist-s-h-raza",
@@ -71,7 +71,7 @@
       "id": "artist-eko-nugroho",
       "group": "Artist profile images",
       "label": "Eko Nugroho",
-      "filled": false
+      "filled": true
     },
     {
       "id": "artist-faith-xlvii",
@@ -413,19 +413,19 @@
       "id": "artist-rene-matic",
       "group": "Artist profile images",
       "label": "Rene Matić",
-      "filled": false
+      "filled": true
     },
     {
       "id": "artist-raven-halfmoon",
       "group": "Artist profile images",
       "label": "Raven Halfmoon",
-      "filled": false
+      "filled": true
     },
     {
       "id": "artist-ana-segovia",
       "group": "Artist profile images",
       "label": "Ana Segovia",
-      "filled": false
+      "filled": true
     },
     {
       "id": "artist-dana-awartani",
@@ -437,7 +437,7 @@
       "id": "artist-jes-fan",
       "group": "Artist profile images",
       "label": "Jes Fan",
-      "filled": false
+      "filled": true
     },
     {
       "id": "artist-andy-warhol",
@@ -491,31 +491,31 @@
       "id": "artist-los-talgia",
       "group": "Artist profile images",
       "label": "Los-Talgia",
-      "filled": false
+      "filled": true
     },
     {
       "id": "artist-zen-xander",
       "group": "Artist profile images",
       "label": "Zen Xander",
-      "filled": false
+      "filled": true
     },
     {
       "id": "artist-frank-canvas",
       "group": "Artist profile images",
       "label": "Frank Canvas",
-      "filled": false
+      "filled": true
     },
     {
       "id": "artist-robi-walters",
       "group": "Artist profile images",
       "label": "Robi Walters",
-      "filled": false
+      "filled": true
     },
     {
       "id": "artist-amanza-smith",
       "group": "Artist profile images",
       "label": "Amanza Smith",
-      "filled": false
+      "filled": true
     },
     {
       "id": "work-okla-homma-ohoyo-2024-05-15",
@@ -671,7 +671,7 @@
       "id": "artist-daniel-arsham",
       "group": "Artist profile images",
       "label": "Daniel Arsham",
-      "filled": false
+      "filled": true
     },
     {
       "id": "work-amethyst-crystallized-poliwhirl-2026-11-24",
@@ -779,7 +779,7 @@
       "id": "artist-zao-wou-ki",
       "group": "Artist profile images",
       "label": "Zao Wou-Ki",
-      "filled": false
+      "filled": true
     },
     {
       "id": "work-paysage-rose-et-bleu-2026-11-23",
