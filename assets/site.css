@@ -97,8 +97,8 @@ img { display: block; max-width: 100%; }
 .hlogo-empty { display: inline-flex; align-items: center; height: 30px; padding: 0 10px; border: 1.5px dashed currentColor; border-radius: 8px; font-size: 12px; opacity: .8; white-space: nowrap; }
 @media (max-width: 640px) { .head-logos { gap: 10px; } .hlogo img { height: 20px; max-width: 64px; } .hlogo-l img { height: 24px; max-width: 76px; } .hlogo-s img { height: 16px; max-width: 52px; } }
 .menu-btn { display: none; background: var(--panel-3); color: var(--text); border-radius: 999px; padding: 12px 18px; font-size: 13px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; }
+@media (max-width: 1059px) { .nav { display: none; } }
 @media (max-width: 1240px) {
-  .nav { display: none; }
   .menu-btn { display: inline-block; }
 }
 @media (max-width: 700px) { .head-wrap { padding-top: 10px; } .site-head { border-radius: 22px; padding: 10px 10px 10px 16px; gap: 10px; } .brand { font-size: calc(21px * var(--h-scale, 1)); gap: 9px; } .mark { width: 30px; height: 30px; } .site-head .pill-small { padding: 10px 16px; } .menu-btn { padding: 10px 14px; } }
@@ -894,7 +894,7 @@ th[aria-sort="descending"] .th-sort, th[aria-sort="ascending"] .th-sort { color:
 .head-actions { gap: 8px; }
 .nav a { padding: 10px 10px; }
 @media (min-width: 1240px) { .site-head { gap: 12px; padding-left: 22px; } .site-head .brand { font-size: calc(25px * var(--h-scale, 1)); } }
-@media (max-width: 1239px) { .nav { display: none; } }
+@media (max-width: 1059px) { .nav { display: none; } }
 .head-wrap.scrolled .site-head { box-shadow: 0 0 0 2px var(--blush), 0 14px 30px rgba(0, 0, 0, .28); }
 @media (max-width: 700px) { .search-btn { padding: 10px 14px; } }
 /* on the narrowest phones Subscribe moves into the menu, where it is always listed */
