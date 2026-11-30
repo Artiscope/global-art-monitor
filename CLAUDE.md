@@ -98,12 +98,17 @@ site.
   the coral mark on charcoal #1E2124. Their colours are set in
   `tools/build.mjs` and `assets/render.js`.
 - Typefaces (30 November 2026): Archivo for headlines, reading text,
-  labels and buttons (headlines a touch narrower), IBM Plex Mono for
-  prices, estimates and other figures, and Libre Caslon Display only for
-  the site name beside the logo. Labels are in ordinary case, never
-  spaced-out capitals. No glows, gradients, shadows, giant background
-  words or numbered cards; panels and buttons have small square-cut
-  corners. The styles are in `assets/finish.css`.
+  labels, buttons and figures (headlines a touch narrower, figures with
+  even-width numerals), and Libre Caslon Display only for the site name
+  beside the logo. Labels are in ordinary case, never spaced-out
+  capitals. No glows, gradients, shadows, giant background words or
+  numbered cards.
+- An open page (owner's request, 30 November 2026): no square boxes or
+  filled panels. Content sits on the charcoal page, held apart by space.
+  The main action is a soft mint lozenge; other actions are underlined
+  words. Tags and filters are plain words (the chosen one underlined in
+  mint). Table rows have a faint stripe, form fields are soft rounded
+  wells. The styles are in `assets/finish.css`.
 - Layout: data-forward homepage with the timeline table, cards and
   pills. Hover effects stay as they are. There is no loading screen and
   no fade-in: every page shows its content at once (owner's request,
