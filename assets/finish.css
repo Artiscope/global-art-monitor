@@ -167,7 +167,7 @@ body, .site-foot { background-image: none; }
 
 /* Buttons, chips, filters, tabs and badges: fully rounded */
 .pill, .chip, .chip-light, .nav a, .menu-btn, .menu-close, .search-btn, .filter, .ss-btn, .lb-nav button, .px-tab, .px-chk, .gp-kind span,
-.ao-top, .ao-privacy button, .rep, .word-pill { border-radius: 999px; }
+.ao-top, .ao-privacy button, .rep { border-radius: 999px; }
 .ao-privacy { border-radius: 18px; }
 
 /* Form fields: rounded */
@@ -183,3 +183,13 @@ body, .site-foot { background-image: none; }
 
 /* A work with no photo shows no empty grey "Photo to come" tile */
 .work-pic-none { display: none; }
+
+/* The four words (Hammer, Premium, Estimate, Currency): their coloured rounded tiles, as before
+   30 November, set in Archivo and without the old gradient or glow. */
+.word-pill, .w-ink, .w-light, .w-mint, .w-ghost { height: 112px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 20px; border-bottom: 0; border-radius: 999px; font-size: calc(30px * var(--h-scale, 1)); }
+.w-ink { background: var(--panel); color: var(--text); }
+.w-light { background: var(--card); color: var(--text); }
+.w-mint { background: var(--mint); color: var(--page); }
+.w-ghost { background: var(--card-2); color: var(--on-blush-quiet); }
+.word:hover .word-pill { border-bottom: 0; }
+@media (max-width: 700px) { .word-pill { height: 80px; font-size: calc(24px * var(--h-scale, 1)); } }
