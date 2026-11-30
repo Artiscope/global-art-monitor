@@ -1016,10 +1016,18 @@
     // The price explorer: one artist's prices on a chart, and two artists side by side.
     function explorerPage() {
       var all = salesFor(null), withPriced = ARTIST_KEYS.filter(function (k) { return priced(salesFor(k)).length; });
-      var head2 = '<section class="shell page-head wide">\n<p class="eyebrow" data-reveal>' + W("px.page-eyebrow", "Price explorer") + '</p>\n' +
-        '<h1 class="h1" data-reveal style="--d:80ms">' + W("px.page-title", "Look at the prices, sale by sale.") + '</h1>\n' +
-        '<p class="lede" data-reveal style="--d:200ms">' + W("px.page-lede", "Pick an artist to see every priced sale we have documented on one chart, or put two artists side by side. The charts use the same {n} lots as the auction results table, with the same sources.", { n: String(all.length) }) + '</p>\n' +
-        '<div class="hero-actions" data-reveal style="--d:260ms"><a class="pill pill-mint pill-small" href="#history">' + W("px.jump-history", "Price history") + '</a><a class="pill pill-ink pill-small" href="#compare">' + W("px.jump-compare", "Compare two artists") + '</a><a class="pill pill-blush pill-small" href="@@guess-the-price/">' + W("px.jump-game", "Guess the hammer price") + '</a></div>\n</section>';
+      var houses = {}, curs = {};
+      all.forEach(function (s) { if (s.house) houses[s.house] = 1; if (s.currency) curs[s.currency] = 1; });
+      var nHouses = Object.keys(houses).length, nCurs = Object.keys(curs).length;
+      var head2 = '<section class="shell page-head wide px-head">\n<p class="eyebrow" data-reveal>' + W("px.page-eyebrow", "Price explorer") + '</p>\n' +
+        '<h1 class="h1" data-reveal style="--d:80ms">' + W("px.page-title", "Auction prices, on one chart.") + '</h1>\n' +
+        '<p class="lede" data-reveal style="--d:200ms">' + W("px.page-lede", "Pick an artist, or up to four, and each sale appears as a mark you can open for the work, the house and the source.") + '</p>\n' +
+        '<div class="facts px-facts" data-reveal style="--d:230ms">' +
+        '<div class="fact"><span class="k">' + W("px.fact-lots", "Lots") + '</span><span class="v">' + all.length + '</span><span class="s">' + W("px.fact-lots-s", "{n} with a price on record", { n: String(all.filter(function (s) { return s.premium || s.hammer; }).length) }) + '</span></div>' +
+        '<div class="fact"><span class="k">' + W("px.fact-artists", "Artists") + '</span><span class="v">' + withPriced.length + '</span><span class="s">' + W("px.fact-artists-s", "with at least one priced sale") + '</span></div>' +
+        '<div class="fact"><span class="k">' + W("px.fact-houses", "Auction houses") + '</span><span class="v">' + nHouses + '</span><span class="s">' + W("px.fact-houses-s", "prices kept in {n} currencies, never converted", { n: String(nCurs) }) + '</span></div>' +
+        '</div>\n' +
+        '<div class="hero-actions" data-reveal style="--d:260ms"><a class="pill pill-mint pill-small" href="#history">' + W("px.jump-history", "Open the chart") + '</a><a class="pill pill-ink pill-small" href="@@guess-the-price/">' + W("px.jump-game", "Guess the hammer price") + '</a></div>\n</section>';
       var hist = '<section class="shell section" id="history">\n<div class="panel on-ink" data-reveal>\n<p class="eyebrow">' + W("px.eyebrow", "Price history") + '</p>\n<div class="split"><h2 class="h2">' + W("px.pick-heading", "One artist, every priced sale") + '</h2>\n' +
         '<p class="intro">' + W("px.pick-intro", "Each dot is one sale. Tap or hover over it for the work, the house and the source. The thin bar behind a dot is the estimate printed before the sale.") + '</p></div>\n' +
         pxFrame('data-px="pick" data-src="px-data" data-artists="' + withPriced.join(" ") + '"') + '\n</div>\n</section>';

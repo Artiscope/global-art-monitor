@@ -970,3 +970,9 @@ th[aria-sort="descending"] .th-sort, th[aria-sort="ascending"] .th-sort { color:
 .menu-list a.menu-small { font-family: var(--sans); font-size: 16px; padding: 4px 0; color: var(--on-ink-quiet); }
 .menu-list a.menu-small:hover, .menu-list a.menu-small[aria-current="page"] { color: var(--text); }
 .menu-list a:not(.menu-small) + a.menu-small { margin-top: 22px; }
+
+/* Price explorer intro: three small figures under the lede */
+.px-facts { gap: 10px; max-width: 760px; }
+.px-facts .fact { flex: 1 1 160px; padding: 16px 20px; border-radius: 20px; gap: 2px; }
+.px-facts .fact .v { font-size: calc(28px * var(--h-scale, 1)); }
+@media (max-width: 520px) { .px-facts { flex-wrap: nowrap; gap: 8px; } .px-facts .fact { flex: 1 1 0; min-width: 0; padding: 12px 14px; border-radius: 16px; } .px-facts .fact .k { font-size: 10px; letter-spacing: .06em; } .px-facts .fact .v { font-size: 24px; } .px-facts .fact .s { display: none; } }
