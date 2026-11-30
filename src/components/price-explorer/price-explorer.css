@@ -5,7 +5,7 @@
 .pe-anchor { position: relative; top: -90px; display: block; height: 0; }
 .pe .split > .h2 { flex-basis: 420px; }
 .pe-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.pe-label { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--on-ink-quiet); margin-bottom: 8px; }
+.pe-label { font-size: 13px; font-weight: 600;  color: var(--on-ink-quiet); margin-bottom: 8px; }
 .pe-label span { text-transform: none; letter-spacing: 0; font-weight: 400; margin-left: 6px; }
 .pe-quiet { color: var(--on-ink-quiet); }
 .pe-ham { color: var(--mint); }
@@ -14,12 +14,12 @@
 
 /* artists */
 .pe-artists { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-.pe-chip { display: inline-flex; align-items: center; gap: 9px; background: var(--panel-2); border-radius: 999px; padding: 8px 8px 8px 16px; font-weight: 600; font-size: 15px; }
+.pe-chip { display: inline-flex; align-items: center; gap: 9px; background: var(--panel-2); border-radius: 4px; padding: 8px 8px 8px 16px; font-weight: 600; font-size: 15px; }
 .pe-chip a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .pe-chip:only-child, .pe-chip:not(:has(button)) { padding-right: 18px; }
-.pe-chip button { font-size: 12px; font-weight: 600; color: var(--on-ink-quiet); background: var(--panel-3); border-radius: 999px; padding: 6px 11px; }
+.pe-chip button { font-size: 12px; font-weight: 600; color: var(--on-ink-quiet); background: var(--panel-3); border-radius: 4px; padding: 6px 11px; }
 .pe-chip button:hover { color: var(--text); background: var(--card-2); }
-.pe-add select { appearance: none; -webkit-appearance: none; background: transparent; color: var(--text); border-radius: 999px; padding: 11px 18px; font: 600 14px var(--sans);
+.pe-add select { appearance: none; -webkit-appearance: none; background: transparent; color: var(--text); border-radius: 4px; padding: 11px 18px; font: 600 14px var(--sans);
   box-shadow: inset 0 0 0 2px var(--mint); cursor: pointer; max-width: 100%; }
 .pe-add select:hover { background: var(--panel-2); }
 .pe-change select { box-shadow: inset 0 0 0 2px var(--panel-3); }
@@ -42,7 +42,7 @@
 
 /* currency, type and the other filters */
 .pe-controls { display: flex; flex-wrap: wrap; gap: 14px 34px; }
-.pe-more { background: var(--panel-2); border-radius: 22px; padding: 0 20px; }
+.pe-more { background: var(--panel-2); border-radius: 6px; padding: 0 20px; }
 .pe-more summary { cursor: pointer; padding: 15px 0; font-weight: 600; font-size: 14px; list-style: none; }
 .pe-more summary::-webkit-details-marker { display: none; }
 .pe-more summary::after { content: "Show"; margin-left: 12px; font-weight: 500; font-size: 13px; color: var(--on-ink-quiet); }
@@ -105,11 +105,11 @@
 /* each artist in this view */
 .pe-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
 .pe-stats-one { grid-template-columns: minmax(0, 1fr); }
-.pe-stat { background: var(--panel-2); border-radius: 22px; padding: 20px 20px 18px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--on-ink-body); }
-.pe-stat h3 { display: flex; align-items: center; gap: 8px; font-family: var(--serif); font-weight: 400; font-size: 24px; line-height: 1.15; color: var(--text); }
+.pe-stat { background: var(--panel-2); border-radius: 6px; padding: 20px 20px 18px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--on-ink-body); }
+.pe-stat h3 { display: flex; align-items: center; gap: 8px; font-family: var(--serif); font-weight: 600; font-stretch: 92%; font-size: 24px; line-height: 1.15; color: var(--text); }
 .pe-stat h3 a:hover { text-decoration: underline; text-underline-offset: 5px; }
 .pe-stat b { font-weight: 600; font-variant-numeric: tabular-nums; }
-.pe-big { font-family: var(--serif); font-size: 34px; line-height: 1.1; color: var(--text); display: flex; align-items: baseline; gap: 10px; }
+.pe-big { font-family: var(--mono, monospace); font-weight: 500; letter-spacing: -.02em; font-size: 34px; line-height: 1.1; color: var(--text); display: flex; align-items: baseline; gap: 10px; }
 .pe-big span { font-family: var(--sans); font-size: 13px; color: var(--on-ink-quiet); }
 .pe-vs { font-size: 13px; }
 .pe-quiet { font-size: 13px; }
@@ -125,7 +125,7 @@
 .pe-list .px-note { margin-top: 0; }
 .pe-rows { display: flex; flex-direction: column; gap: 6px; max-height: 560px; overflow-y: auto; padding-right: 4px; }
 .pe-rows button { width: 100%; text-align: left; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.4fr) minmax(0, .9fr) auto; gap: 6px 16px; align-items: center;
-  background: var(--panel-2); border-radius: 16px; padding: 12px 16px; font-size: 14px; color: var(--on-ink-body); transition: background-color .2s; }
+  background: var(--panel-2); border-radius: 4px; padding: 12px 16px; font-size: 14px; color: var(--on-ink-body); transition: background-color .2s; }
 .pe-rows button:hover:not(:disabled) { background: var(--panel-3); }
 .pe-rows button:disabled { cursor: default; }
 .pe-rows li.on button { box-shadow: inset 0 0 0 2px var(--mint); background: var(--panel-3); }
@@ -151,7 +151,7 @@
   .pe-chip { font-size: 14px; }
   .pe-add, .pe-add select { width: 100%; }
   .pe-stats-one .pe-stat { display: flex; }
-  .pe-fig { padding: 10px 6px 8px; border-radius: 18px; }
+  .pe-fig { padding: 10px 6px 8px; border-radius: 4px; }
   .pe-more { padding: 0 16px; }
   .pe-rows { max-height: none; overflow: visible; }
 }

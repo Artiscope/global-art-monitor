@@ -1,39 +1,39 @@
 /* Global Art Monitor: Higher or lower. Loaded on that page only. Uses the site's own colours and type. */
 .hol { scroll-margin-top: 110px; display: flex; flex-direction: column; gap: 18px; }
 .hol-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
-.hol-stat { display: flex; align-items: baseline; gap: 10px; background: var(--panel); border-radius: 999px; padding: 10px 22px 10px 20px; }
-.hol-stat span { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--on-ink-quiet); }
-.hol-stat b { font-family: var(--serif); font-weight: 400; font-size: 34px; line-height: 1; color: var(--mint); font-variant-numeric: tabular-nums; display: inline-block; }
+.hol-stat { display: flex; align-items: baseline; gap: 10px; background: var(--panel); border-radius: 4px; padding: 10px 22px 10px 20px; }
+.hol-stat span { font-size: 14px; font-weight: 600;  color: var(--on-ink-quiet); }
+.hol-stat b { font-family: var(--mono, monospace); font-weight: 500; font-size: 34px; line-height: 1; color: var(--mint); font-variant-numeric: tabular-nums; display: inline-block; }
 .hol-stat + .hol-stat b { color: var(--text); }
 .hol-stat b.bump { animation: hol-bump .45s var(--ease); }
 .hol-fair { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
-.hol-fair span { font-size: 13px; color: var(--on-ink-body); background: var(--card-2); border-radius: 999px; padding: 6px 14px; }
-.hol-q { font-family: var(--serif); font-weight: 400; font-size: clamp(28px, 3.6vw, 44px); line-height: 1.08; margin-top: 6px; }
+.hol-fair span { font-size: 13px; color: var(--on-ink-body); background: var(--card-2); border-radius: 4px; padding: 6px 14px; }
+.hol-q { font-family: var(--serif); font-weight: 600; font-stretch: 92%; letter-spacing: -.015em; font-size: clamp(28px, 3.6vw, 44px); line-height: 1.08; margin-top: 6px; }
 
 .hol-pair { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 18px; align-items: stretch; }
-.hol-or { align-self: center; font-family: var(--serif); font-style: italic; font-size: 26px; color: var(--on-ink-quiet); }
-.hol-card { position: relative; display: flex; flex-direction: column; gap: 10px; text-align: left; background: var(--panel-2); border-radius: 26px; padding: 28px 26px 26px; min-width: 0;
+.hol-or { align-self: center; font-family: var(--sans); font-weight: 600; font-size: 20px; color: var(--on-ink-quiet); }
+.hol-card { position: relative; display: flex; flex-direction: column; gap: 10px; text-align: left; background: var(--panel-2); border-radius: 6px; padding: 28px 26px 26px; min-width: 0;
   box-shadow: inset 0 0 0 2px transparent; transition: transform .25s var(--ease), box-shadow .2s, background-color .2s; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 button.hol-card { cursor: pointer; width: 100%; }
 button.hol-card:hover { transform: translateY(-4px); box-shadow: inset 0 0 0 2px var(--mint); }
 button.hol-card:active { transform: scale(.98); }
 button.hol-card:focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; }
-.hol-side { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--coral); }
-.hol-artist { font-family: var(--serif); font-weight: 400; font-size: clamp(28px, 3vw, 38px); line-height: 1.05; }
+.hol-side { font-size: 14px; font-weight: 600;  color: var(--coral); }
+.hol-artist { font-family: var(--serif); font-weight: 600; font-stretch: 92%; font-size: clamp(28px, 3vw, 38px); line-height: 1.05; }
 .hol-title { font-family: var(--serif); font-size: 21px; line-height: 1.25; }
-.hol-kind { align-self: flex-start; border-radius: 999px; padding: 5px 13px; font-size: 13px; font-weight: 600; background: var(--text); color: #15171A; }
+.hol-kind { align-self: flex-start; border-radius: 4px; padding: 5px 13px; font-size: 13px; font-weight: 600; background: var(--text); color: #15171A; }
 .hol-kind-edition { background: var(--coral); }
 .hol-medium { font-size: 14px; line-height: 1.5; color: var(--on-ink-body); overflow-wrap: anywhere; }
 .hol-house { font-size: 14px; line-height: 1.5; color: var(--text); }
 .hol-house span { display: block; font-size: 13px; color: var(--on-ink-quiet); }
-.hol-pick { margin-top: auto; align-self: flex-start; border-radius: 999px; padding: 12px 22px; font-size: 14px; font-weight: 600; background: var(--mint); color: var(--page); transition: transform .25s var(--ease); }
+.hol-pick { margin-top: auto; align-self: flex-start; border-radius: 4px; padding: 12px 22px; font-size: 14px; font-weight: 600; background: var(--mint); color: var(--page); transition: transform .25s var(--ease); }
 button.hol-card:hover .hol-pick { transform: scale(1.04); }
 
-.hol-result { margin-top: auto; display: flex; flex-direction: column; gap: 8px; background: var(--panel); border-radius: 18px; padding: 16px 16px 14px; }
-.hol-badge { align-self: flex-start; border-radius: 999px; padding: 5px 13px; font-size: 13px; font-weight: 600; background: var(--panel-3); color: var(--text); }
+.hol-result { margin-top: auto; display: flex; flex-direction: column; gap: 8px; background: var(--panel); border-radius: 4px; padding: 16px 16px 14px; }
+.hol-badge { align-self: flex-start; border-radius: 4px; padding: 5px 13px; font-size: 13px; font-weight: 600; background: var(--panel-3); color: var(--text); }
 .hol-price { display: flex; flex-direction: column; gap: 2px; }
-.hol-price-k { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--on-ink-quiet); }
-.hol-price-n { font-family: var(--serif); font-size: clamp(30px, 3.4vw, 42px); line-height: 1.05; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.hol-price-k { font-size: 13px; font-weight: 600;  color: var(--on-ink-quiet); }
+.hol-price-n { font-family: var(--mono, monospace); font-weight: 500; letter-spacing: -.02em; font-size: clamp(30px, 3.4vw, 42px); line-height: 1.05; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .hol-basis { font-size: 12px; line-height: 1.5; color: var(--on-ink-quiet); }
 .hol-src { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: 14px; }
 .hol-card.is-higher { box-shadow: inset 0 0 0 2px var(--mint); }
@@ -68,7 +68,7 @@ button.hol-card:hover .hol-pick { transform: scale(1.04); }
 @media (max-width: 760px) {
   .hol-pair { grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .hol-or { justify-self: center; font-size: 22px; }
-  .hol-card { padding: 22px 20px 20px; border-radius: 22px; }
+  .hol-card { padding: 22px 20px 20px; border-radius: 6px; }
   .hol-fair { margin-left: 0; }
   .hol-medium { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   .is-shown .hol-medium { display: block; }
