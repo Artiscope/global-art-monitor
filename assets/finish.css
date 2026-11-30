@@ -243,3 +243,9 @@ body, .site-foot { background-image: none; }
 .gp-field, .search-field input { border-radius: 999px; }
 .ao-top, .ao-privacy button, .ss-btn, .lb-nav button { border-radius: 999px; }
 .ao-privacy { border-radius: 18px; }
+
+/* Leftover boxes, 30 November 2026 (late afternoon): a work with no photo shows no empty
+   grey tile, and the one picture frame left matches the soft corners of the thumbnails. */
+.work-pic-none { display: none; }
+.art-slot, .art-slot img { border-radius: 10px; }
+.work-body { padding: 0 0 8px; }
