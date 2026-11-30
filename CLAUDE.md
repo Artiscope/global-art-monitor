@@ -103,12 +103,11 @@ site.
   beside the logo. Labels are in ordinary case, never spaced-out
   capitals. No glows, gradients, shadows, giant background words or
   numbered cards.
-- An open page (owner's request, 30 November 2026): no square boxes or
-  filled panels. Content sits on the charcoal page, held apart by space.
-  The main action is a soft mint lozenge; other actions are underlined
-  words. Tags and filters are plain words (the chosen one underlined in
-  mint). Table rows have a faint stripe, form fields are soft rounded
-  wells. The styles are in `assets/finish.css`.
+- Curved corners (owner's request, 30 November 2026, the same on all five
+  sites): boxes stay, never square. Panels, cards and the header bar have
+  18 to 20px corners, small blocks 12px, and buttons, chips, filters,
+  badges and form fields are fully rounded. A work with no photo shows no
+  empty "Photo to come" tile. The styles are in `assets/finish.css`.
 - Layout: data-forward homepage with the timeline table, cards and
   pills. Hover effects stay as they are. There is no loading screen and
   no fade-in: every page shows its content at once (owner's request,
