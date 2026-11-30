@@ -77,3 +77,22 @@ button.hol-card:hover .hol-pick { transform: scale(1.04); }
 @media (prefers-reduced-motion: reduce) {
   .hol-card, .hol-pair.is-dealt .hol-card, .hol-pair.is-shown .hol-result, .hol-pair.is-shown .hol-card.is-picked, .hol-stat b.bump { animation: none !important; transition: none !important; }
 }
+
+/* An open page, 30 November 2026 (afternoon): no filled boxes or square badges.
+   The two lots sit side by side on the page; the pick button is the soft mint lozenge. */
+.hol-stat { background: none; border-radius: 0; padding: 0; gap: 10px; }
+.hol-bar { gap: 14px 36px; }
+.hol-pair { gap: 18px 56px; }
+.hol-fair { gap: 6px 22px; }
+.hol-fair span { background: none; border-radius: 0; padding: 0; font-size: 14px; color: var(--on-ink-quiet); }
+.hol-card, button.hol-card { background: none; border-radius: 0; box-shadow: none; padding: 0; }
+button.hol-card:hover { transform: none; box-shadow: none; }
+button.hol-card:hover h3, button.hol-card:hover .hol-artist { color: var(--mint); }
+.hol-kind, .hol-badge { background: none; border-radius: 0; padding: 0; font-size: 14px; color: var(--on-ink-body); }
+.hol-kind-edition { background: none; color: var(--coral); }
+.hol-pick { border-radius: 999px; padding: 13px 26px; }
+.hol-result { background: none; border-radius: 0; padding: 0; }
+.hol-card.is-higher, .hol-card.is-lower.is-picked { box-shadow: none; }
+.hol-card.is-higher .hol-badge { background: none; color: var(--mint); }
+.hol-card.is-lower.is-picked .hol-badge { background: none; color: var(--coral); }
+@media (max-width: 700px) { .hol-card { padding: 0; border-radius: 0; } }

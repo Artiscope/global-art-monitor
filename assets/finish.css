@@ -146,3 +146,100 @@ body, .site-foot { background-image: none; }
 .ao-share, .ao-top, .ao-progress.pct, .ao-privacy { font-family: var(--sans); box-shadow: none; }
 
 .gp-input::placeholder { font-family: var(--sans); }
+
+/* ===== An open page, 30 November 2026 (afternoon) =====
+   The owner found the square boxes heavy. The page now sits open on the charcoal: no filled
+   header bar, no boxed panels or cards, no square chips. Sections are set apart by space and
+   type alone. Prices are set in Archivo with even-width figures instead of the typewriter face.
+   Main buttons are soft mint lozenges; every other action is a plain underlined link. */
+:root { --mono: 'Archivo', 'Helvetica Neue', Arial, sans-serif; }
+
+/* Header: the logo, the menu words and Subscribe sit on the page itself */
+.head-wrap { padding-top: 0; background: var(--page); }
+.site-head, .head-wrap.scrolled .site-head { background: transparent; border-radius: 0; box-shadow: none; padding: 22px 0; }
+.head-wrap.scrolled .site-head { padding: 14px 0; }
+.nav a { border-radius: 0; padding: 8px 12px; background: none; }
+.nav a:hover, .nav a[aria-current="page"] { background: none; color: var(--mint); }
+.search-btn, .menu-btn, .menu-close { background: none; border-radius: 0; padding: 8px 4px; font-weight: 500; font-size: 15px; }
+.search-btn:hover, .menu-btn:hover, .menu-close:hover { background: none; color: var(--mint); }
+.head-actions { gap: 18px; }
+@media (max-width: 700px) { .site-head, .head-wrap.scrolled .site-head { padding: 14px 0; } .head-actions { gap: 12px; } }
+
+/* Buttons: one soft mint lozenge for the main action, quiet links for the rest */
+.pill { border-radius: 999px; }
+.pill-mint { padding: 15px 30px; }
+.pill-small.pill-mint { padding: 10px 20px; }
+.pill-ink, .pill-blush { background: none; padding: 15px 4px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; text-decoration-color: rgba(244, 242, 238, .4); }
+.pill-ink:hover, .pill-blush:hover { text-decoration-color: var(--mint); filter: none; }
+.pill-small.pill-ink, .pill-small.pill-blush { padding: 10px 2px; }
+.px-teaser .pill-ink, .cta-panel .pill-ink, .pb-ink .pill-ink { background: none; box-shadow: none; }
+.hero-actions { column-gap: 26px; }
+
+/* Chips become plain words, set apart by space */
+.chips { gap: 6px 22px; }
+.chip, .chip-light { background: none; border-radius: 0; padding: 0; font-size: 14px; font-weight: 500; color: var(--on-ink-quiet); }
+
+/* Panels and cards open up: no fill, no corners, just space */
+.panel, .panel.on-ink, .result-card, .card, .card-big, .card-profile, .card-ink, .term, .mini, .callout, .fact, .px-card, .px-stat, .pe-stat, .pe-more, .px-facts .fact, .gp-lot, .gp-play, .hol-card, .hol-result, .aw-card, .qa, .exh-row, .pb-box, .supop, #all-results-empty {
+  background: none; border-radius: 0; box-shadow: none;
+}
+.panel { padding: 0; }
+.card, .card-big, .card-profile { padding: 0; }
+.card:hover, .card:focus-within, .card-ink:hover, .card-big:hover, .card-ink:focus-within, .card-big:focus-within { background: none; }
+.cards { gap: 48px 56px; }
+.term, .mini, .callout, .fact, .px-card, .px-stat, .pe-stat, .gp-lot, .gp-play, .hol-card, .aw-card { padding-left: 0; padding-right: 0; }
+.px-facts { gap: 40px; }
+.px-facts .fact { padding: 0; }
+
+/* The latest result: an open column beside the headline, the price large and light */
+.result-card { padding: 8px 0 0; gap: 14px; }
+.result-card .price { font-weight: 400; letter-spacing: -.03em; font-variant-numeric: tabular-nums lining-nums; }
+.result-card .work { font-weight: 500; }
+
+/* Figures everywhere: Archivo with even-width numerals, not the typewriter face */
+.tl .ham, .tl .prem, .px-card-v, .px-nums dd, .px-best b, .px-facts .fact .v, .gp-fig b, .gp-stats dd, .gp-score b,
+.hol-stat b, .hol-price-n, .pe-big, .fact .v { font-weight: 500; letter-spacing: -.01em; font-variant-numeric: tabular-nums lining-nums; }
+
+/* Tables: open rows with a faint stripe, no rounded blocks */
+.tl { border-spacing: 0; }
+.tl td, .tl td:first-child, .tl td:last-child { background: none; border-radius: 0; }
+.tl tbody tr:nth-child(odd) td { background: rgba(244, 242, 238, .03); }
+.tl tr:hover td { background: rgba(244, 242, 238, .06); }
+.tl-sales tr { border-radius: 0; }
+@container (max-width: 980px) {
+  .tl-sales tr, .tl-sales tbody tr:nth-child(odd) { background: rgba(244, 242, 238, .04); border-radius: 18px; padding: 20px 20px; margin-bottom: 14px; }
+  .tl-sales tbody tr td, .tl-sales tbody tr:nth-child(odd) td, .tl-sales tr:hover td { background: none; }
+}
+.thumb, .thumb-none { border-radius: 10px; }
+
+/* Filters and switches: words that light up, not square buttons */
+.filter, .px-tab, .px-chk, .pe-chip, .gp-kind span, .hol-fair span, .hol-kind, .hol-badge, .hol-stat, .rep { background: none; border-radius: 0; box-shadow: none; }
+.filter, .px-tab { padding: 8px 2px; margin-right: 14px; color: var(--on-ink-quiet); }
+.filter:hover, .px-tab:hover { background: none; color: var(--text); }
+.px-kinds .px-tab.on, .px-scale .px-tab.on, .px-scale .px-tab { background: none; box-shadow: none; }
+.px-scale .px-tab { padding: 8px 2px; font-size: 13px; }
+.filter[aria-pressed="true"], .px-tab.on, .px-tab[aria-pressed="true"], .px-kinds .px-tab.on, .px-scale .px-tab.on { background: none; color: var(--text); text-decoration: underline; text-decoration-color: var(--mint); text-decoration-thickness: 2px; text-underline-offset: 8px; }
+
+/* Sections breathe a little more now there are no boxes to hold them */
+.section { padding-top: 120px; }
+@media (max-width: 700px) { .section { padding-top: 80px; } }
+
+/* The chart sits on the page itself; checking notes are coloured words */
+.px-fig { background: none; padding: 8px 0 0; border-radius: 0; }
+.px-chk, .px-chk-house, .px-chk-press, .px-chk-unchecked { background: none; box-shadow: none; outline: none; padding: 0; font-size: 13px; font-weight: 600; color: var(--on-ink-body); }
+.px-chk-house { color: var(--mint); }
+.px-chk-press { color: var(--sky); }
+.px-chk-unchecked { color: var(--coral); }
+.px-tab span, .filter span { display: inline-block; }
+.px-tab.on span, .px-tab[aria-pressed="true"] span, .filter[aria-pressed="true"] span { color: var(--on-ink-quiet); opacity: 1; }
+.gp-kind span { padding: 0; font-size: 14px; color: var(--on-ink-body); }
+.gp-kind-edition span { color: var(--coral); }
+.gp-kind-unstated span { color: var(--on-ink-quiet); }
+
+/* Form fields: soft rounded wells with a faint tint, never square boxes */
+.finder input, .finder select, .field input, .field select, .su-form .field input { border-radius: 999px; background: rgba(244, 242, 238, .06); padding-left: 22px; padding-right: 22px; }
+.field textarea { border-radius: 22px; background: rgba(244, 242, 238, .06); }
+.finder input:focus, .finder select:focus, .field input:focus, .field select:focus, .field textarea:focus { background: rgba(244, 242, 238, .09); }
+.gp-field, .search-field input { border-radius: 999px; }
+.ao-top, .ao-privacy button, .ss-btn, .lb-nav button { border-radius: 999px; }
+.ao-privacy { border-radius: 18px; }

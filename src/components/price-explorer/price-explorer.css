@@ -158,3 +158,35 @@
 @media (prefers-reduced-motion: reduce) {
   .pe-pt, .pe-pt .px-dot { transition: none; animation: none; }
 }
+
+/* An open page, 30 November 2026 (afternoon): no filled boxes or square buttons.
+   Choices light up as underlined words, the chart sits on the page itself. */
+.pe-chip { background: none; padding: 6px 0; gap: 12px; font-size: 17px; }
+.pe-chip:only-child, .pe-chip:not(:has(button)) { padding-right: 0; }
+.pe-chip button { background: none; padding: 4px 0; font-size: 13px; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(244, 242, 238, .35); }
+.pe-chip button:hover { background: none; text-decoration-color: var(--mint); }
+.pe-artists { gap: 10px 26px; }
+.pe-add select { border-radius: 999px; padding: 11px 22px; }
+.pe-change select { box-shadow: none; background: rgba(244, 242, 238, .06); }
+.pe-add select:hover { background: rgba(244, 242, 238, .09); }
+.pe-more { background: none; border-radius: 0; padding: 0; }
+.pe-toggles { gap: 4px 18px; }
+.pe .filter { background: none; padding: 8px 0; font-size: 14px; color: var(--on-ink-quiet); }
+.pe .filter.on { background: none; color: var(--text); text-decoration: underline; text-decoration-color: var(--mint); text-decoration-thickness: 2px; text-underline-offset: 8px; }
+.pe .filter span { display: inline-block; }
+.pe .filter.on span { color: var(--on-ink-quiet); opacity: 1; }
+.pe-fig { padding: 8px 0 0; background: none; border-radius: 0; }
+.pe-zoom { gap: 4px 16px; }
+.pe-bar { padding: 2px 0 8px; }
+.pe-bar .px-tab, .pe-bar .px-scale .px-tab.on { background: none; box-shadow: none; padding: 7px 0; font-size: 13px; }
+.pe-bar .px-scale .px-tab.on { text-decoration: underline; text-decoration-color: var(--mint); text-decoration-thickness: 2px; text-underline-offset: 7px; }
+.pe-stats { gap: 40px; }
+.pe-stat { background: none; border-radius: 0; padding: 0; }
+.pe-big { font-family: var(--sans); font-weight: 400; letter-spacing: -.02em; font-variant-numeric: tabular-nums lining-nums; }
+.pe-rows { gap: 0; }
+.pe-rows button { background: none; border-radius: 0; padding: 14px 12px; }
+.pe-rows li:nth-child(odd) button { background: rgba(244, 242, 238, .03); }
+.pe-rows button:hover:not(:disabled), .pe-rows li.on button { background: rgba(244, 242, 238, .07); box-shadow: none; }
+.pe-rows li.on .pe-r-t { color: var(--mint); }
+.px-pt.s2.f-ham .px-dot, .px-pt.s2.f-ma .px-dot, .px-pt.s3.f-ham .px-dot, .px-pt.s3.f-ma .px-dot { fill: var(--page); }
+@media (max-width: 700px) { .pe-fig { padding: 6px 0 0; } }
