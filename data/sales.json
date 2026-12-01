@@ -797,8 +797,8 @@
       "premium": 742400,
       "source_label": "Sotheby's lot page",
       "source_url": "https://www.sothebys.com/en/buy/auction/2026/modern-contemporary-evening-auction-l26002/g6",
-      "source2_label": "Artdaily",
-      "source2_url": "https://artdaily.com/news/193738/images/close.gif"
+      "source2_label": "",
+      "source2_url": ""
     },
     {
       "id": "paraty-2026-05-21",
@@ -1950,12 +1950,12 @@
       "artist": "pablo-picasso",
       "date": "2026-11-17",
       "date_text": "17 November 2026",
-      "title": "Title to confirm (Dora Maar and Marie-Thérèse Walter)",
+      "title": "Dora Maar and Marie-Thérèse Walter (title not published)",
       "year": "1939 to 1940",
       "lot": null,
       "house": "Christie's",
       "sale": "20th Century Evening Sale, New York",
-      "medium": "Unique, medium to confirm",
+      "medium": "Painting, unique (medium not published)",
       "currency": "USD",
       "est_low": 10000000,
       "est_high": 15000000,
@@ -2769,8 +2769,8 @@
     {
       "id": "splash-nude-2026-11-19",
       "artist": "takashi-murakami",
-      "date": "2026-11-19",
-      "date_text": "19 November 2026",
+      "date": "2026-11-20",
+      "date_text": "20 November 2026",
       "title": "Splash Nude",
       "year": "2001",
       "lot": "318",
@@ -2871,8 +2871,8 @@
     {
       "id": "rose-quartz-eroded-giuliano-di-medici-2026-11-19",
       "artist": "daniel-arsham",
-      "date": "2026-11-19",
-      "date_text": "19 November 2026",
+      "date": "2026-11-20",
+      "date_text": "20 November 2026",
       "title": "Rose Quartz Eroded Giuliano di Medici",
       "year": "2021",
       "lot": "389",
