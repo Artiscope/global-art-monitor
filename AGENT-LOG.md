@@ -2,6 +2,12 @@
 
 A record of what the website agent did on each run, newest first.
 
+## Tuesday 1 December 2026 (Where to start cards)
+Published: nothing.
+Drafts waiting: the home page "Where to start" list as eight rounded cards, the name with its line right under it, four across on desktop, two on tablets, one on phones; the two games have a mint edge (draft/2026-12-01-where-to-start-cards).
+Checked: only assets/finish.css changed, no words changed; desktop and phone; npx astro build passes.
+Needs you: your yes on the draft. finish.css changed, so copy it to the Digital Home template after merging.
+
 ## Friday 27 November 2026 (richer price explorer)
 Published: nothing.
 Drafts waiting: a richer Price Explorer built with React, with up to four artists on one chart, a date strip to zoom, filters by medium, house and check status, and a link that keeps the view (draft/2026-11-27-price-explorer-react).
