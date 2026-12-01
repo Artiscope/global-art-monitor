@@ -2,6 +2,12 @@
 
 A record of what the website agent did on each run, newest first.
 
+## Tuesday 1 December 2026 (photos for seven artists)
+Published: nothing yet.
+Drafts waiting: profile photos for Klimt, Lichtenstein, Magritte, Monet, Matisse, Chagall and Rothko, public domain or CC0 on Wikimedia Commons, credited (https://github.com/Artiscope/global-art-monitor/pull/65).
+Checked: each licence on its Commons file page; profiles rebuilt and checked at phone width.
+Needs you: say publish when happy.
+
 ## Tuesday 1 December 2026
 Published: Tyeb Mehta market profile with ten sales from April 2025 to October 2026 (artists/tyeb-mehta/), on the owner's "Publish". The Artists page now lists all 53 artists, including the seven added earlier today.
 Drafts waiting: none from this run.

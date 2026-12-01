@@ -972,6 +972,48 @@
       "group": "Artist profile images",
       "label": "Tyeb Mehta",
       "filled": true
+    },
+    {
+      "id": "artist-gustav-klimt",
+      "group": "Artist profile images",
+      "label": "Gustav Klimt",
+      "filled": true
+    },
+    {
+      "id": "artist-roy-lichtenstein",
+      "group": "Artist profile images",
+      "label": "Roy Lichtenstein",
+      "filled": true
+    },
+    {
+      "id": "artist-rene-magritte",
+      "group": "Artist profile images",
+      "label": "René Magritte",
+      "filled": true
+    },
+    {
+      "id": "artist-claude-monet",
+      "group": "Artist profile images",
+      "label": "Claude Monet",
+      "filled": true
+    },
+    {
+      "id": "artist-henri-matisse",
+      "group": "Artist profile images",
+      "label": "Henri Matisse",
+      "filled": true
+    },
+    {
+      "id": "artist-marc-chagall",
+      "group": "Artist profile images",
+      "label": "Marc Chagall",
+      "filled": true
+    },
+    {
+      "id": "artist-mark-rothko",
+      "group": "Artist profile images",
+      "label": "Mark Rothko",
+      "filled": true
     }
   ]
 }
