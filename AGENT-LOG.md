@@ -4,9 +4,9 @@ A record of what the website agent did on each run, newest first.
 
 ## Tuesday 1 December 2026 (Where to start, even rows)
 Published: nothing.
-Drafts waiting: "Where to start" made even: three equal columns lining up with the artist cards above, every row the same height whether its line runs to one or two lines, the heading level with the first row (draft/2026-12-01-where-to-start-even).
-Checked: only assets/finish.css changed, no words changed; desktop, laptop, tablet and phone; npx astro build passes.
-Needs you: your yes on the draft. Copy finish.css to the Digital Home template after merging.
+Drafts waiting: "Where to start" made even and set on the same dark panel as "How we report a price": three equal columns lining up with that section's columns, every row the same height whether its line runs to one or two lines, the heading level with the first row (draft/2026-12-01-where-to-start-even).
+Checked: assets/finish.css and assets/render.js changed, no words changed; desktop, laptop, tablet and phone; npx astro build passes.
+Needs you: your yes on the draft. Copy finish.css and render.js to the Digital Home template after merging.
 
 ## Tuesday 1 December 2026 (Where to start)
 Published: nothing.
