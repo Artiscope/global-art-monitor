@@ -2,6 +2,12 @@
 
 A record of what the website agent did on each run, newest first.
 
+## Tuesday 1 December 2026 (Where to start)
+Published: nothing.
+Drafts waiting: the home page "Where to start" with the heading on the left and the eight sections in two open columns on the right, no boxes, each name with its line right under it; one column on phones (draft/2026-12-01-where-to-start-cards, PR #56). The owner picked this from three mock-ups.
+Checked: no words changed; desktop, tablet and phone; npx astro build passes.
+Needs you: your yes on the draft. finish.css and render.js changed, so copy both to the Digital Home template after merging.
+
 ## Friday 27 November 2026 (richer price explorer)
 Published: nothing.
 Drafts waiting: a richer Price Explorer built with React, with up to four artists on one chart, a date strip to zoom, filters by medium, house and check status, and a link that keeps the view (draft/2026-11-27-price-explorer-react).

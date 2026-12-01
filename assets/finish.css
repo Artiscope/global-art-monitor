@@ -118,12 +118,20 @@ body, .site-foot { background-image: none; }
 .card { min-height: 0; padding: 26px 28px; }
 .card-big { min-height: 0; padding: 30px 32px; }
 
-/* Where to start: a plain list of sections, without the 01 to 08 numbers or striped pills */
+/* Where to start: the heading on the left, the eight sections in two open columns on the right.
+   No boxes, no numbers. Each name has its line right under it. */
 .row .n { display: none; }
-.row, .row:nth-child(odd) { background: transparent; border-radius: 0; padding: 18px 0; }
-.row:hover { background: transparent; padding-left: 0; color: var(--text); }
-.row:hover .t { color: var(--mint); }
-.rows { gap: 0; }
+.start-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: 0 64px; align-items: start; }
+.start-split .section-head { margin: 0; }
+.start-split .rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 48px; }
+.start-split .row, .start-split .row:nth-child(odd), .start-split .row:hover { display: flex; flex-direction: column; flex-wrap: nowrap; align-items: flex-start; gap: 6px; background: transparent; border-radius: 0; padding: 0; color: var(--text); }
+.start-split .row .t, .start-split .row .d { flex: 0 0 auto; }
+.start-split .row .t { font-weight: 600; font-size: calc(clamp(20px, 1.8vw, 22px) * var(--h-scale, 1)); line-height: 1.2; transition: color .2s; }
+.start-split .row .d { font-size: calc(15px * var(--b-scale, 1)); line-height: 1.5; color: var(--on-blush-body); }
+.start-split .row:hover .t, .start-split .row:focus-visible .t { color: var(--mint); }
+.start-split .row:hover .d { color: var(--on-blush-body); }
+@media (max-width: 900px) { .start-split { display: block; } .start-split .section-head { margin-bottom: 28px; } }
+@media (max-width: 560px) { .start-split .rows { grid-template-columns: 1fr; gap: 24px; } }
 
 /* Tables: a mint mark on the row under the pointer, nothing more */
 .tl tr td:first-child { box-shadow: inset 3px 0 0 transparent; transition: box-shadow .2s; }

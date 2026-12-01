@@ -540,7 +540,7 @@
     };
     S["page-links"] = function (st, ctx) {
       var rows = SECTIONS_LIST.map(function (s, k) { var i = k + 1; return '<a class="row" href="@@' + s[0] + '/" data-reveal style="--d:' + ((i - 1) * 80) + 'ms"><span class="n">0' + i + '</span><span class="t">' + esc(s[1]) + '</span><span class="d">' + esc(s[2]) + '</span></a>\n'; }).join("");
-      return '<section class="shell section" id="' + ctx.id + '">\n<div class="section-head"><h2 class="h2" data-reveal>' + txt(get(st, "heading", "")) + '</h2></div>\n<div class="rows">\n' + rows + '</div>\n</section>';
+      return '<section class="shell section start-split" id="' + ctx.id + '">\n<div class="section-head"><h2 class="h2" data-reveal>' + txt(get(st, "heading", "")) + '</h2></div>\n<div class="rows">\n' + rows + '</div>\n</section>';
     };
     S.method = function () { return '<section class="shell section">\n' + METHOD + '\n</section>'; };
     S["page-head"] = function (st) {
