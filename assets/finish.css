@@ -118,18 +118,20 @@ body, .site-foot { background-image: none; }
 .card { min-height: 0; padding: 26px 28px; }
 .card-big { min-height: 0; padding: 30px 32px; }
 
-/* Where to start: three open columns (prices, reading, games), no boxes.
-   Each name has its line right under it. One column on phones. */
-.starts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 56px; align-items: start; }
-.start-group { display: flex; flex-direction: column; gap: 26px; }
-.start-label { margin: 0 0 2px; font-family: var(--sans); font-size: calc(15px * var(--b-scale, 1)); font-weight: 600; color: var(--coral); }
-.start-games .start-label { color: var(--mint); }
-.start-link { display: flex; flex-direction: column; gap: 6px; color: var(--text); text-decoration: none; }
-.start-link .t { font-family: var(--sans); font-weight: 600; font-size: calc(clamp(20px, 1.8vw, 24px) * var(--h-scale, 1)); line-height: 1.2; transition: color .2s; }
-.start-link .d { font-size: calc(15px * var(--b-scale, 1)); line-height: 1.5; color: var(--on-blush-body); max-width: 34ch; }
-.start-link:hover .t, .start-link:focus-visible .t { color: var(--mint); }
-@media (max-width: 900px) { .starts { grid-template-columns: 1fr 1fr; } .start-games { grid-column: 1 / -1; } }
-@media (max-width: 560px) { .starts { grid-template-columns: 1fr; gap: 36px; } .start-group { gap: 20px; } }
+/* Where to start: the heading on the left, the eight sections in two open columns on the right.
+   No boxes, no numbers. Each name has its line right under it. */
+.row .n { display: none; }
+.start-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: 0 64px; align-items: start; }
+.start-split .section-head { margin: 0; }
+.start-split .rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 48px; }
+.start-split .row, .start-split .row:nth-child(odd), .start-split .row:hover { display: flex; flex-direction: column; flex-wrap: nowrap; align-items: flex-start; gap: 6px; background: transparent; border-radius: 0; padding: 0; color: var(--text); }
+.start-split .row .t, .start-split .row .d { flex: 0 0 auto; }
+.start-split .row .t { font-weight: 600; font-size: calc(clamp(20px, 1.8vw, 22px) * var(--h-scale, 1)); line-height: 1.2; transition: color .2s; }
+.start-split .row .d { font-size: calc(15px * var(--b-scale, 1)); line-height: 1.5; color: var(--on-blush-body); }
+.start-split .row:hover .t, .start-split .row:focus-visible .t { color: var(--mint); }
+.start-split .row:hover .d { color: var(--on-blush-body); }
+@media (max-width: 900px) { .start-split { display: block; } .start-split .section-head { margin-bottom: 28px; } }
+@media (max-width: 560px) { .start-split .rows { grid-template-columns: 1fr; gap: 24px; } }
 
 /* Tables: a mint mark on the row under the pointer, nothing more */
 .tl tr td:first-child { box-shadow: inset 3px 0 0 transparent; transition: box-shadow .2s; }
