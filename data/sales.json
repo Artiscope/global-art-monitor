@@ -2980,24 +2980,25 @@
       "lot": "272",
       "house": "Los Angeles Modern Auctions",
       "sale": "20|21 Art: The LA Edition",
-      "medium": "Wood, one of an edition of unique variants, 30 x 10 x 7 cm",
+      "medium": "Wood, one of an edition of unknown size of unique variants, 30 x 10 x 7 cm",
       "currency": "USD",
       "est_low": 3000,
       "est_high": 5000,
       "hammer": null,
       "hammer_basis": null,
-      "premium": null,
-      "source_label": "MutualArt sale record (house page not checked)",
-      "source_url": "https://www.mutualart.com/Artwork/Finger--from-the-Ex-Votos-series-/1501C57AF928D1AA02B4C4A4FB42B9CB",
-      "source2_label": "",
-      "source2_url": "",
+      "premium": 2660,
+      "source_label": "LAMA lot page",
+      "source_url": "https://www.lamodern.com/auctions/2026/11/2021-art-the-la-edition/272",
+      "source2_label": "MutualArt sale record",
+      "source2_url": "https://www.mutualart.com/Artwork/Finger--from-the-Ex-Votos-series-/1501C57AF928D1AA02B4C4A4FB42B9CB",
       "mutualart": {
         "url": "https://www.mutualart.com/Artwork/Finger--from-the-Ex-Votos-series-/1501C57AF928D1AA02B4C4A4FB42B9CB",
         "price": 2660,
         "price_basis": null,
         "lot": "272",
         "checked": "2026-11-26"
-      }
+      },
+      "premium_basis": "published"
     },
     {
       "id": "set-of-60-sunflower-seeds-2026-11-11",
@@ -3016,10 +3017,10 @@
       "hammer": 700,
       "hammer_basis": "published",
       "premium": null,
-      "source_label": "MutualArt sale record (house page not checked)",
-      "source_url": "https://www.mutualart.com/Artwork/Set-of-60-Sunflower-Seeds/4B038D5A600014356695B488F0F6DF6B",
-      "source2_label": "",
-      "source2_url": ""
+      "source_label": "LLB Auction sale results listing",
+      "source_url": "https://www.llb-auction.com/results/pop-culture-originals-editions",
+      "source2_label": "MutualArt sale record",
+      "source2_url": "https://www.mutualart.com/Artwork/Set-of-60-Sunflower-Seeds/4B038D5A600014356695B488F0F6DF6B"
     },
     {
       "id": "to-fight-with-crossed-arms-2026-11-11",
@@ -3037,18 +3038,19 @@
       "est_high": 15000,
       "hammer": null,
       "hammer_basis": null,
-      "premium": null,
-      "source_label": "MutualArt sale record (house page not checked)",
-      "source_url": "https://www.mutualart.com/Artwork/To-Fight-With-Crossed-Arms/F4BA855B1FB445D14ABE42C347B60691",
-      "source2_label": "",
-      "source2_url": "",
+      "premium": 10240,
+      "source_label": "Rago lot page",
+      "source_url": "https://www.ragoarts.com/auctions/2026/11/post-war-contemporary-art/183",
+      "source2_label": "MutualArt sale record",
+      "source2_url": "https://www.mutualart.com/Artwork/To-Fight-With-Crossed-Arms/F4BA855B1FB445D14ABE42C347B60691",
       "mutualart": {
         "url": "https://www.mutualart.com/Artwork/To-Fight-With-Crossed-Arms/F4BA855B1FB445D14ABE42C347B60691",
         "price": 10240,
         "price_basis": null,
         "lot": "183",
         "checked": "2026-11-26"
-      }
+      },
+      "premium_basis": "published"
     },
     {
       "id": "namelist-2008-2011-2026-11-07",
@@ -3082,17 +3084,17 @@
       "lot": "2935",
       "house": "Dobiaschofsky",
       "sale": "Prints, Drawings, Posters, Photographs, Paper Cuts & Books, Bern",
-      "medium": "C-print, sheet 29.5 x 20 cm, edition to confirm",
+      "medium": "C-print, signed lower right, sheet 29.5 x 20 cm, sold with two photographic portraits of the artist and a certificate; edition not stated",
       "currency": "CHF",
       "est_low": 150,
       "est_high": 300,
       "hammer": 160,
       "hammer_basis": "published",
       "premium": null,
-      "source_label": "MutualArt sale record (house page not checked)",
-      "source_url": "https://www.mutualart.com/Artwork/Tree/54B2B5651C73EC14EF1DA19132EF1CC2",
-      "source2_label": "",
-      "source2_url": ""
+      "source_label": "Dobiaschofsky lot page (preliminary hammer price)",
+      "source_url": "https://www.dobiaschofsky.com/g147-A142-12935-WEIWEI-AI-Tree.html",
+      "source2_label": "MutualArt sale record",
+      "source2_url": "https://www.mutualart.com/Artwork/Tree/54B2B5651C73EC14EF1DA19132EF1CC2"
     },
     {
       "id": "dove-2026-11-18",

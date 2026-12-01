@@ -116,6 +116,14 @@
       return rows.map(function (s, i) { return [s, i]; }).sort(function (a, b) { var x = sortKey(a[0]), y = sortKey(b[0]); if (x === "9999" || y === "9999") return x === y ? a[1] - b[1] : x === "9999" ? 1 : -1; return x > y ? -1 : x < y ? 1 : b[1] - a[1]; }).map(function (p) { return p[0]; });
     }
     function priced(rows) { return rows.filter(function (s) { return s.premium; }); }
+    // Sales with any confirmed price: the total with premium, or failing that the hammer price.
+    // Many houses publish only the hammer price, and those sales count as priced too.
+    function pricedAny(rows) { return rows.filter(function (s) { return s.premium || s.hammer; }); }
+    function topFig(s) { return s.premium || s.hammer; }
+    function figBasis(s) {
+      if (s.premium) return "with premium" + (s.premium_basis === "calculated" ? " (our calculation)" : "");
+      return "hammer price" + (s.hammer_basis === "calculated" ? " (our calculation)" : "");
+    }
     function maxBy(rows, f) { var best = null; rows.forEach(function (r) { if (best === null || f(r) > f(best)) best = r; }); return best; }
     function minBy(rows, f) { var best = null; rows.forEach(function (r) { if (best === null || f(r) < f(best)) best = r; }); return best; }
     function latestPriced() { return maxBy(priced(SALES).filter(function (s) { return s.date; }), function (s) { return s.date; }); }
@@ -174,9 +182,10 @@
       return out;
     }
     function saleLine(s) {
+      if (!s.premium && s.hammer) return money(s.hammer, s.currency) + ' hammer price' + (s.hammer_basis === "calculated" ? ', by our calculation' : "") + '. ' + esc(s.house) + ', ' + esc(s.date_text) + '.';
       return money(s.premium, s.currency) + ' with premium' + (s.premium_basis === "calculated" ? ', by our calculation' : "") + '. ' + esc(s.house) + ', ' + esc(s.date_text) + '.';
     }
-    function lastPriced(slug) { return priced(salesFor(slug)).filter(function (s) { return s.date; })[0] || null; }
+    function lastPriced(slug) { return pricedAny(salesFor(slug)).filter(function (s) { return s.date; })[0] || null; }
     function relCard(kicker, title, href, text, link, delay) {
       return '<article class="card rel-card" data-reveal style="--d:' + (delay || 0) + 'ms"><p class="kicker">' + kicker + '</p><h3><a href="' + href + '">' + title + '</a></h3>' +
         (text ? '<p>' + text + '</p>' : "") + '<a class="text-link" href="' + href + '">' + link + '</a></article>\n';
@@ -425,17 +434,17 @@
     // The highest priced sale in each currency, most used currency first. Prices in different currencies are not ranked against each other.
     function bestPerCurrency(rows) {
       var groups = {};
-      priced(rows).forEach(function (s) { (groups[s.currency] = groups[s.currency] || []).push(s); });
+      pricedAny(rows).forEach(function (s) { (groups[s.currency] = groups[s.currency] || []).push(s); });
       return Object.keys(groups).sort(function (a, b) { return groups[b].length - groups[a].length || (a < b ? -1 : 1); })
-        .map(function (c) { return maxBy(groups[c], function (s) { return s.premium; }); });
+        .map(function (c) { return maxBy(groups[c], topFig); });
     }
     function bestLine(s) { return esc(s.title) + ', ' + esc(s.house) + ', ' + esc(s.date ? s.date_text : "date to confirm"); }
     function profileCard(slug, delay) {
-      var a = ARTISTS[slug], rows = salesFor(slug), best = maxBy(priced(rows), function (s) { return s.premium; });
+      var a = ARTISTS[slug], rows = salesFor(slug), best = maxBy(pricedAny(rows), topFig);
       var houses = (a.houses || []).map(function (h) { return '<span class="chip">' + esc(h) + '</span>'; }).join("");
       var bests = bestPerCurrency(rows);
-      var line = bests.length > 1 ? '<p>Highest documented prices, with premium, in each currency of sale: ' + bests.map(function (b) { return 'in ' + esc(b.currency) + ', ' + money(b.premium, b.currency) + ' (' + bestLine(b) + ')'; }).join("; ") + '.</p>'
-        : best ? '<p>Highest documented price: ' + money(best.premium, best.currency) + ' with premium for ' + esc(best.title) + ', ' + esc(best.house) + (best.date ? ", " + best.date_text : "") + '.</p>'
+      var line = bests.length > 1 ? '<p>Highest documented prices in each currency of sale: ' + bests.map(function (b) { return 'in ' + esc(b.currency) + ', ' + money(topFig(b), b.currency) + ' ' + figBasis(b) + ' (' + bestLine(b) + ')'; }).join("; ") + '.</p>'
+        : best ? '<p>Highest documented price: ' + money(topFig(best), best.currency) + ' ' + figBasis(best) + ' for ' + esc(best.title) + ', ' + esc(best.house) + (best.date ? ", " + best.date_text : "") + '.</p>'
         : '<p>' + W("missing.no-priced", "No priced sale documented yet.") + '</p>';
       return '<article class="card card-profile card-ink on-ink" data-reveal style="--d:' + delay + 'ms"><h3><a href="@@artists/' + slug + '/">' + esc(a.name) + '</a></h3>' +
         '<p class="quiet">' + esc(a.line) + '</p>' + line + '<div class="chips">' + houses + '</div>' +
@@ -546,7 +555,7 @@
     S["page-head"] = function (st) {
       var all = salesFor(null), houses = Array.from(new Set(all.map(function (x) { return x.house; }))).sort();
       var lede = fill(get(st, "lede", "")).split("{lots}").join(String(all.length)).split("{artists}").join(String(ARTIST_KEYS.length))
-        .split("{houses}").join(String(houses.length)).split("{priced}").join(String(priced(all).length));
+        .split("{houses}").join(String(houses.length)).split("{priced}").join(String(pricedAny(all).length));
       var wide = get(st, "wide", true) ? " wide" : "";
       return '<section class="shell page-head' + wide + '">\n<p class="eyebrow" data-reveal>' + get(st, "eyebrow", "") + '</p>\n' +
         '<h1 class="h1" data-reveal style="--d:80ms">' + fill(get(st, "headline", "")) + '</h1>\n<p class="lede" data-reveal style="--d:200ms">' + lede + '</p>\n</section>';
@@ -870,7 +879,7 @@
         line(W("table.currency", "Currency"), esc(s.currency)) + line(W("table.source", "Source"), srcs) + '</div></article>\n';
     }
     function artistPage(slug) {
-      var a = ARTISTS[slug], rows = salesFor(slug), pr = priced(rows), best = maxBy(pr, function (s) { return s.premium; });
+      var a = ARTISTS[slug], rows = salesFor(slug), pr = pricedAny(rows), best = maxBy(pr, topFig);
       var dated = rows.filter(function (s) { return s.date; }), first = minBy(dated, function (s) { return s.date; });
       var paras = (a.body || []).map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("");
       var standing = (a.standing || []).length ? '<h2>' + W("item.standing", "Why the work is valued") + '</h2>\n' + a.standing.map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("") + '\n' : "";
@@ -896,9 +905,9 @@
       if (img && opts.mark) img = img.replace('<figure class="art-slot"', '<figure class="art-slot" data-adh="picture"');
       var bests = bestPerCurrency(rows);
       // One line per currency of sale, each labelled. Prices in different currencies are never ranked, so none is called the highest overall.
-      var bestFact = bests.length > 1 ? '<ul class="fact-list">' + bests.map(function (b) { return '<li><span class="cur">' + W("item.in-cur", "In {cur}", { cur: esc(b.currency) }) + '</span><span class="v v-sm">' + money(b.premium, b.currency) + '</span><span class="s">' + bestLine(b) + '.</span></li>'; }).join("") + '</ul>' +
-          '<span class="s">' + W("item.multi-cur", "With premium. Sold in {n} currencies, so each has its own top price. We do not convert them.", { n: String(bests.length) }) + '</span>'
-        : best ? '<span class="v">' + money(best.premium, best.currency) + '</span><span class="s">With premium, in ' + esc(best.currency) + '. ' + esc(best.title) + ', ' + esc(best.house) + ', ' + esc(best.date ? best.date_text : "date to confirm") + '.</span>'
+      var bestFact = bests.length > 1 ? '<ul class="fact-list">' + bests.map(function (b) { return '<li><span class="cur">' + W("item.in-cur", "In {cur}", { cur: esc(b.currency) }) + '</span><span class="v v-sm">' + money(topFig(b), b.currency) + '</span><span class="s">' + figBasis(b).charAt(0).toUpperCase() + figBasis(b).slice(1) + '. ' + bestLine(b) + '.</span></li>'; }).join("") + '</ul>' +
+          '<span class="s">' + W("item.multi-cur2", "Sold in {n} currencies, so each has its own top price. We do not convert them.", { n: String(bests.length) }) + '</span>'
+        : best ? '<span class="v">' + money(topFig(best), best.currency) + '</span><span class="s">' + figBasis(best).charAt(0).toUpperCase() + figBasis(best).slice(1) + ', in ' + esc(best.currency) + '. ' + esc(best.title) + ', ' + esc(best.house) + ', ' + esc(best.date ? best.date_text : "date to confirm") + '.</span>'
         : '<span class="v">' + W("missing.tbc", "To confirm") + '</span><span class="s">' + W("missing.no-priced", "No priced sale documented yet.") + '</span>';
       var firstFact = first ? '<span class="v">' + esc(first.date_text) + '</span><span class="s">' + esc(first.title) + ', ' + esc(first.house) + '.</span>' : '<span class="v">' + W("missing.tbc", "To confirm") + '</span><span class="s">' + W("missing.no-dated", "No dated sale yet.") + '</span>';
       // A short factual line under the summary, built only from the sales on record, so it can be quoted as it stands.
@@ -1015,7 +1024,7 @@
     }
     // The price explorer: one artist's prices on a chart, and two artists side by side.
     function explorerPage() {
-      var all = salesFor(null), withPriced = ARTIST_KEYS.filter(function (k) { return priced(salesFor(k)).length; });
+      var all = salesFor(null), withPriced = ARTIST_KEYS.filter(function (k) { return pricedAny(salesFor(k)).length; });
       var houses = {}, curs = {};
       all.forEach(function (s) { if (s.house) houses[s.house] = 1; if (s.currency) curs[s.currency] = 1; });
       var nHouses = Object.keys(houses).length, nCurs = Object.keys(curs).length;
