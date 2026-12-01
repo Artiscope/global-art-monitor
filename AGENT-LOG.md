@@ -2,11 +2,11 @@
 
 A record of what the website agent did on each run, newest first.
 
-## Tuesday 1 December 2026 (Where to start cards)
+## Tuesday 1 December 2026 (Where to start)
 Published: nothing.
-Drafts waiting: the home page "Where to start" list as eight rounded cards, the name with its line right under it, four across on desktop, two on tablets, one on phones; the two games have a mint edge (draft/2026-12-01-where-to-start-cards).
-Checked: only assets/finish.css changed, no words changed; desktop and phone; npx astro build passes.
-Needs you: your yes on the draft. finish.css changed, so copy it to the Digital Home template after merging.
+Drafts waiting: the home page "Where to start" list in three open columns with no boxes, Look up prices, Read and Play, each name with its line right under it; two columns on tablets, one on phones (draft/2026-12-01-where-to-start-cards).
+Checked: section names and their lines unchanged, three short group labels added; desktop, tablet and phone; npx astro build passes.
+Needs you: your yes on the draft. finish.css and render.js changed, so copy both to the Digital Home template after merging.
 
 ## Friday 27 November 2026 (richer price explorer)
 Published: nothing.

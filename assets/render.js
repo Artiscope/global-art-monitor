@@ -539,8 +539,22 @@
       return '<section class="shell section" id="' + ctx.id + '">\n' + headHtml + '<div class="cards">\n' + cards + '</div>\n</section>';
     };
     S["page-links"] = function (st, ctx) {
-      var rows = SECTIONS_LIST.map(function (s, k) { var i = k + 1; return '<a class="row" href="@@' + s[0] + '/" data-reveal style="--d:' + ((i - 1) * 80) + 'ms"><span class="n">0' + i + '</span><span class="t">' + esc(s[1]) + '</span><span class="d">' + esc(s[2]) + '</span></a>\n'; }).join("");
-      return '<section class="shell section" id="' + ctx.id + '">\n<div class="section-head"><h2 class="h2" data-reveal>' + txt(get(st, "heading", "")) + '</h2></div>\n<div class="rows">\n' + rows + '</div>\n</section>';
+      // Three short groups instead of one long list: prices, reading, games.
+      var GROUPS = [
+        ["prices", W("start.prices", "Look up prices"), ["auction-results", "price-explorer", "artists"]],
+        ["reading", W("start.reading", "Read"), ["market-intelligence", "research", "collecting-valuation"]],
+        ["games", W("start.games", "Play"), ["guess-the-price", "higher-or-lower"]]
+      ];
+      var placed = {};
+      GROUPS.forEach(function (g) { g[2].forEach(function (slug) { placed[slug] = g[0]; }); });
+      var n = 0;
+      var cols = GROUPS.map(function (g) {
+        var items = SECTIONS_LIST.filter(function (s) { return (placed[s[0]] || "reading") === g[0]; });
+        if (!items.length) return "";
+        var links = items.map(function (s) { var d = (n++) * 60; return '<a class="start-link" href="@@' + s[0] + '/" data-reveal style="--d:' + d + 'ms"><span class="t">' + esc(s[1]) + '</span><span class="d">' + esc(s[2]) + '</span></a>\n'; }).join("");
+        return '<div class="start-group start-' + g[0] + '">\n<h3 class="start-label">' + g[1] + '</h3>\n' + links + '</div>\n';
+      }).join("");
+      return '<section class="shell section" id="' + ctx.id + '">\n<div class="section-head"><h2 class="h2" data-reveal>' + txt(get(st, "heading", "")) + '</h2></div>\n<div class="starts">\n' + cols + '</div>\n</section>';
     };
     S.method = function () { return '<section class="shell section">\n' + METHOD + '\n</section>'; };
     S["page-head"] = function (st) {
