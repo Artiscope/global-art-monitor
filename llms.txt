@@ -28,9 +28,9 @@ Global Art Monitor does not sell art. It is part of Artiscope and reports public
 - [Ana Segovia auction results](https://globalartmonitor.com/artists/ana-segovia/): Born Mexico City, 1991. Painter. No auction result documented yet.
 - [Dana Awartani auction results](https://globalartmonitor.com/artists/dana-awartani/): Palestinian-Saudi, born 1987. Installation, textile and sculpture. No auction result documented yet.
 - [Jes Fan auction results](https://globalartmonitor.com/artists/jes-fan/): Born Toronto, 1990, raised in Hong Kong. Sculptor. No auction result documented yet.
-- [Andy Warhol auction results](https://globalartmonitor.com/artists/andy-warhol/): American, 1928 to 1987. Painter, printmaker and filmmaker. 5 documented lots.
-- [Pablo Picasso auction results](https://globalartmonitor.com/artists/pablo-picasso/): Spanish, 1881 to 1973. Painter, sculptor, printmaker and ceramicist. 5 documented lots.
-- [Jean-Michel Basquiat auction results](https://globalartmonitor.com/artists/jean-michel-basquiat/): American, 1960 to 1988. Painter and draughtsman. 5 documented lots.
+- [Andy Warhol auction results](https://globalartmonitor.com/artists/andy-warhol/): American, 1928 to 1987. Painter, printmaker and filmmaker. 9 documented lots.
+- [Pablo Picasso auction results](https://globalartmonitor.com/artists/pablo-picasso/): Spanish, 1881 to 1973. Painter, sculptor, printmaker and ceramicist. 9 documented lots.
+- [Jean-Michel Basquiat auction results](https://globalartmonitor.com/artists/jean-michel-basquiat/): American, 1960 to 1988. Painter and draughtsman. 9 documented lots.
 - [Keith Haring auction results](https://globalartmonitor.com/artists/keith-haring/): American, 1958 to 1990. Painter, draughtsman and muralist. 3 documented lots.
 - [David Hockney auction results](https://globalartmonitor.com/artists/david-hockney/): British, 1937 to 2026. Painter, printmaker and photographer. 6 documented lots.
 - [Damien Hirst auction results](https://globalartmonitor.com/artists/damien-hirst/): British, born 1965. Sculptor, painter and installation artist. 5 documented lots.
@@ -53,9 +53,17 @@ Global Art Monitor does not sell art. It is part of Artiscope and reports public
 - [Jenny Holzer auction results](https://globalartmonitor.com/artists/jenny-holzer/): American, born 1950. Text works in posters, LED signs, stone and editions. 5 documented lots.
 - [Mona Hatoum auction results](https://globalartmonitor.com/artists/mona-hatoum/): British-Palestinian, born 1952 in Beirut. Sculpture, installation, video and photography. 5 documented lots.
 - [Zanele Muholi auction results](https://globalartmonitor.com/artists/zanele-muholi/): South African, born 1972. Photography and, more recently, painting. 5 documented lots.
+- [Gustav Klimt auction results](https://globalartmonitor.com/artists/gustav-klimt/): Austrian, 1862 to 1918. Paintings, often with gold leaf, and drawings. 4 documented lots.
+- [Roy Lichtenstein auction results](https://globalartmonitor.com/artists/roy-lichtenstein/): American, 1923 to 1997. Pop paintings, sculpture and prints. 5 documented lots.
+- [René Magritte auction results](https://globalartmonitor.com/artists/rene-magritte/): Belgian, 1898 to 1967. Surrealist paintings and gouaches. 5 documented lots.
+- [Claude Monet auction results](https://globalartmonitor.com/artists/claude-monet/): French, 1840 to 1926. Impressionist landscape paintings. 5 documented lots.
+- [Henri Matisse auction results](https://globalartmonitor.com/artists/henri-matisse/): French, 1869 to 1954. Paintings, drawings, prints and paper cut-outs. 5 documented lots.
+- [Marc Chagall auction results](https://globalartmonitor.com/artists/marc-chagall/): Belarus-born French, 1887 to 1985. Paintings, prints and stained glass. 5 documented lots.
+- [Mark Rothko auction results](https://globalartmonitor.com/artists/mark-rothko/): American, born in present-day Latvia, 1903 to 1970. Abstract paintings. 5 documented lots.
 
 ## Research reports
 
+- [The World's Top-Selling Artists at Auction: the 2025 Ranking](https://globalartmonitor.com/research/top-selling-artists-at-auction-2025/): Artprice's ranking of the ten artists with the highest auction sales in 2025, with lots sold and unsold, what the list does and does not show, how Artnet's figures differ, and the highest 2026 price for each artist.
 - [Gallery Activity in 2025: What Dealers Sold, and Who Bought](https://globalartmonitor.com/research/gallery-activity-in-2025-what-dealers-sold/): What the Art Basel and UBS Global Art Market Report 2026 found about galleries and dealers in 2025: sales by size of dealer, new and local buyers, art fairs, openings and closures, and what the figures cannot tell a collector.
 - [New York, November 2026: The Top Lots and Why They Sold](https://globalartmonitor.com/research/new-york-november-2026-top-lots/): The November 2026 New York evening sales at Christie's, Sotheby's and Phillips: sale totals, the twelve highest prices with hammer and fees kept apart, why the top lots sold as they did, and the autumn sales in London and Hong Kong.
 - [Zara Muse Auction Results: A Documented Market Timeline](https://globalartmonitor.com/research/zara-muse-auction-results/): A sourced timeline of Zara Muse auction results at Tate Ward, Bonhams and Christie's, with estimates, hammer prices and premium-inclusive prices shown separately.
