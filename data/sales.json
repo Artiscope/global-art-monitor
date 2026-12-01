@@ -186,7 +186,8 @@
       "name": "David Hockney",
       "line": "British, 1937 to 2026. Painter, printmaker and photographer.",
       "houses": [
-        "Phillips"
+        "Phillips",
+        "Sotheby's"
       ]
     },
     "damien-hirst": {
@@ -2121,6 +2122,28 @@
       "source_url": "https://www.phillips.com/detail/david-hockney/240860",
       "source2_label": "",
       "source2_url": ""
+    },
+    {
+      "id": "the-splash-2020-02-11",
+      "artist": "david-hockney",
+      "date": "2020-02-11",
+      "date_text": "11 February 2020",
+      "title": "The Splash",
+      "year": "1966",
+      "lot": "16",
+      "house": "Sotheby's",
+      "sale": "Contemporary Art Evening Auction, London",
+      "medium": "Acrylic on canvas, unique, 183 x 183 cm",
+      "currency": "GBP",
+      "est_low": 20000000,
+      "est_high": 30000000,
+      "hammer": null,
+      "hammer_basis": null,
+      "premium": 23117000,
+      "source_label": "Sotheby's press release, 11 February 2020",
+      "source_url": "https://www.sothebys.com/en/press/Sothebys-Contemporary-Art-Evening-Auction-Totals-%C2%A392.5-million-in-London",
+      "source2_label": "Sotheby's lot page (price shown only when signed in)",
+      "source2_url": "https://www.sothebys.com/en/auctions/ecatalogue/2019/contemporary-art-eve-l20020/lot.16.html"
     },
     {
       "id": "the-wonder-of-you-2026-10-22",
