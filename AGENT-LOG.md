@@ -2,6 +2,12 @@
 
 A record of what the website agent did on each run, newest first.
 
+## Tuesday 1 December 2026
+Published: Tyeb Mehta market profile with ten sales from April 2025 to October 2026 (artists/tyeb-mehta/), on the owner's "Publish". The Artists page now lists all 53 artists, including the seven added earlier today.
+Drafts waiting: none from this run.
+Checked: Volte Una, Christie's, Saffronart and AstaGuru pages for Tyeb Mehta results.
+Needs you: a photo of Tyeb Mehta if you want one on his profile (the government Padma Bhushan photo from 2007 is free to use with credit).
+
 ## Tuesday 1 December 2026 (seven new artist profiles)
 Published: nothing.
 Drafts waiting: added to the same draft as the report (PR #62): market profiles for Gustav Klimt, Roy Lichtenstein, René Magritte, Claude Monet, Henri Matisse, Marc Chagall and Mark Rothko, the seven of Artprice's 2025 top 10 not yet on the site, with 46 new 2026 sales (their five highest each, plus new top lots for Picasso, Warhol and Basquiat). The report's top 10 table now links to each profile. Every new sale price comes from MutualArt, which says it includes the buyer's premium; house pages are not yet checked and each row says so. Profile pages now show the highest MutualArt price, labelled as such, when no house-checked price exists, and no longer print empty brackets when a work's year is unknown.

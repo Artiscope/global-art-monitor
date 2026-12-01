@@ -966,6 +966,12 @@
       "group": "Artwork photos",
       "label": "Zanele Muholi, Thembitshe, Parktown (2014), sold 8 October 2026",
       "filled": false
+    },
+    {
+      "id": "artist-tyeb-mehta",
+      "group": "Artist profile images",
+      "label": "Tyeb Mehta",
+      "filled": false
     }
   ]
 }

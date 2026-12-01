@@ -238,7 +238,15 @@
               "frida-kahlo",
               "jenny-holzer",
               "mona-hatoum",
-              "zanele-muholi"
+              "zanele-muholi",
+              "gustav-klimt",
+              "roy-lichtenstein",
+              "rene-magritte",
+              "claude-monet",
+              "henri-matisse",
+              "marc-chagall",
+              "mark-rothko",
+              "tyeb-mehta"
             ],
             "more_card": false,
             "pick": "recent",
@@ -354,7 +362,7 @@
     "artists": {
       "path": "artists/index.html",
       "title": "Artist Market Profiles | Global Art Monitor",
-      "description": "Market profiles for the forty-five artists we cover, from Andy Warhol and Gerhard Richter to artists with no auction record yet, each with the documented sales we could find.",
+      "description": "Market profiles for the fifty-three artists we cover, from Andy Warhol and Gerhard Richter to artists with no auction record yet, each with the documented sales we could find.",
       "current": "artists",
       "intro": false,
       "sections": [
@@ -420,7 +428,15 @@
               "frida-kahlo",
               "jenny-holzer",
               "mona-hatoum",
-              "zanele-muholi"
+              "zanele-muholi",
+              "gustav-klimt",
+              "roy-lichtenstein",
+              "rene-magritte",
+              "claude-monet",
+              "henri-matisse",
+              "marc-chagall",
+              "mark-rothko",
+              "tyeb-mehta"
             ],
             "more_card": true
           }
