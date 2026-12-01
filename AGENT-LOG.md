@@ -2,6 +2,12 @@
 
 A record of what the website agent did on each run, newest first.
 
+## Tuesday 1 December 2026 (top-selling artists)
+Published: nothing.
+Drafts waiting: research report "The World's Top-Selling Artists at Auction: the 2025 Ranking", built on Artprice's top 500 for 2025, with Artnet's figures and each artist's highest 2026 price from MutualArt (draft/2026-12-01-top-selling-artists, https://github.com/Artiscope/global-art-monitor/pull/62).
+Checked: Artprice report PDF pages 2, 82 and 84; MutualArt lot records for every 2026 price. MutualArt lists Warhol's Flowers (48 inch) at US$18,217,500 against our calculated US$18,160,000; sales.json left unchanged.
+Needs you: your yes on the draft.
+
 ## Tuesday 1 December 2026 (Where to start, even rows)
 Published: nothing.
 Drafts waiting: "Where to start" made even and set on the same dark panel as "How we report a price": three equal columns lining up with that section's columns, every row the same height whether its line runs to one or two lines, the heading level with the first row (draft/2026-12-01-where-to-start-even).
