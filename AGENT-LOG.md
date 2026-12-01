@@ -2,6 +2,12 @@
 
 A record of what the website agent did on each run, newest first.
 
+## Tuesday 1 December 2026 (seven new artist profiles)
+Published: nothing.
+Drafts waiting: added to the same draft as the report (PR #62): market profiles for Gustav Klimt, Roy Lichtenstein, René Magritte, Claude Monet, Henri Matisse, Marc Chagall and Mark Rothko, the seven of Artprice's 2025 top 10 not yet on the site, with 46 new 2026 sales (their five highest each, plus new top lots for Picasso, Warhol and Basquiat). The report's top 10 table now links to each profile. Every new sale price comes from MutualArt, which says it includes the buyer's premium; house pages are not yet checked and each row says so. Profile pages now show the highest MutualArt price, labelled as such, when no house-checked price exists, and no longer print empty brackets when a work's year is unknown.
+Checked: every figure matches /mnt/project-files/top-selling-artists/sales-2026.csv; Le Baiser, Flowers lot 112 and the Leonardo Basquiat were already on the site and were not added twice; phone and desktop; npx astro build passes.
+Needs you: your yes on the draft. No photos of the seven artists yet. render.js changed, so copy it to the Digital Home template after merging.
+
 ## Tuesday 1 December 2026 (top-selling artists)
 Published: nothing.
 Drafts waiting: research report "The World's Top-Selling Artists at Auction: the 2025 Ranking", built on Artprice's top 500 for 2025, with Artnet's figures and each artist's highest 2026 price from MutualArt (draft/2026-12-01-top-selling-artists, https://github.com/Artiscope/global-art-monitor/pull/62).
