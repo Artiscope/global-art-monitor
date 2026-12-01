@@ -365,13 +365,13 @@
     function sourceCell(s) {
       var out = '<a href="' + esc(s.source_url) + '" rel="noopener">' + esc(s.source_label) + '</a>';
       if (s.source2_url) out += '<span class="sub"><a href="' + esc(s.source2_url) + '" rel="noopener">' + esc(s.source2_label) + '</a></span>';
-      if (s.mutualart && s.mutualart.url) out += '<span class="sub"><a href="' + esc(s.mutualart.url) + '" rel="noopener">' + W("table.mutualart-link", "MutualArt sale record") + '</a></span>';
+      if (s.mutualart && s.mutualart.url && s.mutualart.url !== s.source_url) out += '<span class="sub"><a href="' + esc(s.mutualart.url) + '" rel="noopener">' + W("table.mutualart-link", "MutualArt sale record") + '</a></span>';
       return out;
     }
     function workHref(s, rootPath) { return rootPath + 'artists/' + s.artist + '/#work-' + s.id; }
     function initials(name) { return String(name || "").split(/[\s.]+/).filter(Boolean).map(function (w) { return w.charAt(0); }).join("").slice(0, 2).toUpperCase(); }
     function workImgSrc(s, rootPath) { return opts.imageSrc ? opts.imageSrc("works/" + s.image.file) : rootPath + "assets/images/works/" + s.image.file; }
-    function workAlt(s) { return s.image.alt || (ARTISTS[s.artist].name + ", " + s.title + " (" + s.year + ")"); }
+    function workAlt(s) { return s.image.alt || (ARTISTS[s.artist].name + ", " + s.title + (s.year ? " (" + s.year + ")" : "")); }
     function thumb(s, rootPath) {
       var inner = s.image && s.image.file ? '<img src="' + workImgSrc(s, rootPath) + '" alt="" loading="lazy" width="56" height="56">'
         : '<span class="thumb-none" aria-hidden="true">' + esc(initials(ARTISTS[s.artist].name)) + '</span>';
@@ -387,7 +387,7 @@
         var lot = s.lot ? '<span class="sub">' + W("table.lot", "Lot {lot}", { lot: esc(s.lot) }) + '</span>'
           : s.mutualart && s.mutualart.lot ? '<span class="sub">' + W("table.lot", "Lot {lot}", { lot: esc(s.mutualart.lot) }) + ', ' + W("table.mutualart-per", "per MutualArt") + '</span>' : "";
         var who = showArtist ? '<a class="who" href="' + rootPath + 'artists/' + s.artist + '/">' + esc(ARTISTS[s.artist].name) + '</a>' : "";
-        var work = thumb(s, rootPath) + '<span class="work-text">' + who + '<a class="title" href="' + workHref(s, rootPath) + '">' + esc(s.title) + " (" + esc(s.year) + ")</a>";
+        var work = thumb(s, rootPath) + '<span class="work-text">' + who + '<a class="title" href="' + workHref(s, rootPath) + '">' + esc(s.title) + (s.year ? " (" + esc(s.year) + ")" : "") + "</a>";
         var cp = chartPrice(s);
         body += '<tr' + (opts.mark ? ' data-adh-row="' + s._i + '"' : "") + ' data-artist="' + s.artist + '" data-house="' + esc(s.house) + '" data-currency="' + esc(s.currency || "") + '"' +
           ' data-date="' + esc(s.date || "") + '" data-year="' + esc(String(s.date || "").slice(0, 4)) + '" data-kind="' + kindOf(s) + '" data-check="' + checkOf(s) + '" data-price="' + (cp ? cp.v : "") + '" data-name="' + esc(ARTISTS[s.artist].name) + '">' +
@@ -497,7 +497,7 @@
       if (get(st, "result_card", true) && s) {
         var est = s.est_low && s.est_high ? '<span class="chip">Estimate ' + money(s.est_low, s.currency) + ' to ' + money(s.est_high, s.currency) + '</span>' : "";
         card = '<aside class="result-card on-ink" data-reveal style="--d:260ms" aria-label="' + txt(get(st, "result_label", "Latest documented result")) + '">\n' +
-          '<p class="label">' + txt(get(st, "result_label", "Latest documented result")) + '</p>\n<p class="work">' + esc(a.name) + ', ' + esc(s.title) + ' (' + esc(s.year) + ')</p>\n' +
+          '<p class="label">' + txt(get(st, "result_label", "Latest documented result")) + '</p>\n<p class="work">' + esc(a.name) + ', ' + esc(s.title) + (s.year ? ' (' + esc(s.year) + ')' : '') + '</p>\n' +
           '<p class="price" style="--w:' + priceWidth(money(s.premium, s.currency)) + '">' + money(s.premium, s.currency) + '</p>\n<p class="where">' + esc(s.house) + ', ' + esc(s.sale) + '. ' + esc(s.date_text) + '.</p>\n' +
           '<div class="chips"><span class="chip">' + W("table.chip-premium", "With buyer's premium") + '</span>' + (s.premium_basis === "calculated" ? '<span class="chip chip-calc" title="The house reported only the hammer price. We added the buyer\'s premium at the rates the house published for this sale to reach the total.">' + W("table.calculated", "Our calculation") + '</span>' : "") + est + '</div>\n' +
           '<a class="text-link" href="@@artists/' + s.artist + '/">' + txt(get(st, "result_link", "See the full timeline")) + '</a>\n</aside>\n';
@@ -871,9 +871,9 @@
         : '<div class="work-pic work-pic-none"><span>' + W("work.no-photo", "Photo to come") + '</span></div>';
       var line = function (k, v) { return '<div class="work-row"><span class="k">' + k + '</span><span class="v">' + v + '</span></div>'; };
       var srcs = '<a href="' + esc(s.source_url) + '" rel="noopener">' + esc(s.source_label) + '</a>' + (s.source2_url ? ', <a href="' + esc(s.source2_url) + '" rel="noopener">' + esc(s.source2_label) + '</a>' : "") +
-        (s.mutualart && s.mutualart.url ? ', <a href="' + esc(s.mutualart.url) + '" rel="noopener">' + W("table.mutualart-link", "MutualArt sale record") + '</a>' : "");
+        (s.mutualart && s.mutualart.url && s.mutualart.url !== s.source_url ? ', <a href="' + esc(s.mutualart.url) + '" rel="noopener">' + W("table.mutualart-link", "MutualArt sale record") + '</a>' : "");
       return '<article class="aw-card" id="work-' + esc(s.id) + '">' + pic + '<div class="work-body">' +
-        '<h3>' + esc(s.title) + ' <span class="yr">(' + esc(s.year) + ')</span></h3>' + (s.medium ? '<p class="work-medium">' + esc(s.medium) + '</p>' : "") +
+        '<h3>' + esc(s.title) + (s.year ? ' <span class="yr">(' + esc(s.year) + ')</span>' : '') + '</h3>' + (s.medium ? '<p class="work-medium">' + esc(s.medium) + '</p>' : "") +
         line(W("work.sold", "Sale"), esc(s.date_text) + ', ' + esc(s.house) + '<span class="sub">' + esc(s.sale) + (s.lot ? ', ' + W("table.lot", "Lot {lot}", { lot: esc(s.lot) }) : s.mutualart && s.mutualart.lot ? ', ' + W("table.lot", "Lot {lot}", { lot: esc(s.mutualart.lot) }) + ' ' + W("table.mutualart-per", "per MutualArt") : "") + '</span>') +
         line(W("table.estimate", "Estimate"), estCell(s)) + line(W("table.hammer", "Hammer price"), hamCell(s)) + line(W("table.premium", "With premium"), premCell(s)) +
         line(W("table.currency", "Currency"), esc(s.currency)) + line(W("table.source", "Source"), srcs) + '</div></article>\n';
@@ -904,10 +904,16 @@
       else if (opts.mark) img = '<figure class="art-slot"><div class="pic-frame" style="aspect-ratio:4/5"><span class="supply">' + W("missing.picture", "Picture to supply") + '</span></div></figure>';
       if (img && opts.mark) img = img.replace('<figure class="art-slot"', '<figure class="art-slot" data-adh="picture"');
       var bests = bestPerCurrency(rows);
+      // When no figure has been checked at the house yet, the highest MutualArt total (stated as including premium) in the most used currency is shown, labelled as such.
+      var maRows = rows.filter(function (s) { return !(s.premium || s.hammer) && s.mutualart && s.mutualart.price && s.mutualart.price_basis === "premium"; });
+      var maCur = {}; maRows.forEach(function (s) { maCur[s.currency] = (maCur[s.currency] || 0) + 1; });
+      var maTop = Object.keys(maCur).sort(function (x, y) { return maCur[y] - maCur[x]; })[0];
+      var maBest = bests.length ? null : maxBy(maRows.filter(function (s) { return s.currency === maTop; }), function (s) { return s.mutualart.price; });
       // One line per currency of sale, each labelled. Prices in different currencies are never ranked, so none is called the highest overall.
       var bestFact = bests.length > 1 ? '<ul class="fact-list">' + bests.map(function (b) { return '<li><span class="cur">' + W("item.in-cur", "In {cur}", { cur: esc(b.currency) }) + '</span><span class="v v-sm">' + money(topFig(b), b.currency) + '</span><span class="s">' + figBasis(b).charAt(0).toUpperCase() + figBasis(b).slice(1) + '. ' + bestLine(b) + '.</span></li>'; }).join("") + '</ul>' +
           '<span class="s">' + W("item.multi-cur2", "Sold in {n} currencies, so each has its own top price. We do not convert them.", { n: String(bests.length) }) + '</span>'
         : best ? '<span class="v">' + money(topFig(best), best.currency) + '</span><span class="s">' + figBasis(best).charAt(0).toUpperCase() + figBasis(best).slice(1) + ', in ' + esc(best.currency) + '. ' + esc(best.title) + ', ' + esc(best.house) + ', ' + esc(best.date ? best.date_text : "date to confirm") + '.</span>'
+        : maBest ? '<span class="v">' + money(maBest.mutualart.price, maBest.currency) + '</span><span class="s">' + W("item.ma-best", "With premium, in {cur}, according to MutualArt. Not yet checked at the house.", { cur: esc(maBest.currency) }) + ' ' + esc(maBest.title) + ', ' + esc(maBest.house) + ', ' + esc(maBest.date_text) + '.</span>'
         : '<span class="v">' + W("missing.tbc", "To confirm") + '</span><span class="s">' + W("missing.no-priced", "No priced sale documented yet.") + '</span>';
       var firstFact = first ? '<span class="v">' + esc(first.date_text) + '</span><span class="s">' + esc(first.title) + ', ' + esc(first.house) + '.</span>' : '<span class="v">' + W("missing.tbc", "To confirm") + '</span><span class="s">' + W("missing.no-dated", "No dated sale yet.") + '</span>';
       // A short factual line under the summary, built only from the sales on record, so it can be quoted as it stands.
@@ -917,6 +923,8 @@
       var priceWords = function (s) {
         if (s.premium) return "sold for " + money(s.premium, s.currency) + " with buyer's premium" + (s.premium_basis === "calculated" ? " (our calculation from the hammer price)" : "");
         if (s.hammer) return "hammer price " + money(s.hammer, s.currency) + (s.hammer_basis === "calculated" ? " (our calculation)" : "");
+        var mp = s.mutualart || {};
+        if (mp.price && mp.price_basis === "premium") return "sold for " + money(mp.price, s.currency) + " with buyer's premium according to MutualArt (house page not yet checked)";
         return "price not yet confirmed";
       };
       var dayText = function (x) { return String(x.date_text || "").replace(/^closed\s+/i, ""); };
@@ -938,7 +946,7 @@
         '<p class="lede" data-reveal style="--d:200ms">' + esc(a.summary) + '</p>\n' + (inShort ? '<p class="byline" data-reveal style="--d:240ms;max-width:68ch">' + inShort + '</p>\n' : "") + '</section>', "words") + '\n' +
         M('<section class="shell section" style="padding-top:48px">\n<div class="facts">\n' +
         '<div class="fact' + (bests.length > 1 ? " fact-wide" : "") + '" data-reveal><span class="k">' + (bests.length > 1 ? W("item.highest-each", "Highest documented price in each currency") : W("item.highest", "Highest documented price")) + '</span>' + bestFact + '</div>\n' +
-        '<div class="fact" data-reveal style="--d:90ms"><span class="k">' + W("item.priced", "Priced results") + '</span><span class="v">' + pr.length + '</span><span class="s">' + W("item.out-of", "Out of {total} lots we have found.", { total: String(rows.length) }) + '</span></div>\n' +
+        '<div class="fact" data-reveal style="--d:90ms"><span class="k">' + W("item.priced", "Priced results") + '</span><span class="v">' + pr.length + '</span><span class="s">' + W("item.out-of", "Out of {total} lots we have found.", { total: String(rows.length) }) + (maRows.length ? ' ' + W("item.ma-count", "{n} more with a price from MutualArt only.", { n: String(maRows.length) }) : '') + '</span></div>\n' +
         '<div class="fact" data-reveal style="--d:180ms"><span class="k">' + W("item.earliest", "Earliest dated sale") + '</span>' + firstFact + '</div>\n' +
         '<div class="fact" data-reveal style="--d:270ms"><span class="k">' + W("item.houses", "Auction houses") + '</span><span class="v">' + (a.houses || []).length + '</span><span class="s">' + esc((a.houses || []).join(", ")) + '.</span></div>\n' +
         '</div>\n</section>', "words") + '\n' +
